@@ -520,5 +520,5 @@ The libraries in `vendor/` keep their own licenses. The LibreFish data is licens
 - [LibreFish WebUI](https://github.com/jamfoss/librefish-webui): Source code and files for running the LibreFish DB web application.
 
 <p align="center">
-    <img src="examples/LibreFish_title_small.png" alt="Title Logo Compact" width="400">
+    <img src="examples/LibreFish_title_small.png" alt="Title Logo Compact" width="150">
 </p>
