@@ -519,4 +519,6 @@ The libraries in `vendor/` keep their own licenses. The LibreFish data is licens
 - [LibreFish DB](https://github.com/jamfoss/librefish): A free, open source and public database for storing educational information about fishing and angling.
 - [LibreFish WebUI](https://github.com/jamfoss/librefish-webui): Source code and files for running the LibreFish DB web application.
 
-![Title Logo Compact](examples/LibreFish_title_small.png)
+<p align="center">
+    <img src="examples/LibreFish_title_small.png" alt="Title Logo Compact" width="400">
+</p>
