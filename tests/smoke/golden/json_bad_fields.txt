@@ -1,0 +1,10 @@
+--- exit: 4
+--- stdout
+{
+	"error":	{
+		"code":	"invalid_value",
+		"exit_code":	4,
+		"message":	"invalid field name for --fields: nope"
+	}
+}
+--- stderr

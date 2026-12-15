@@ -1,0 +1,6 @@
+--- exit: 0
+--- stdout
+Id  Name                           Line type
+1   7 ft medium-heavy baitcasting  fluorocarbon
+2   cane pole                      monofilament
+--- stderr

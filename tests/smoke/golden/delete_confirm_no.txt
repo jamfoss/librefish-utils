@@ -1,0 +1,12 @@
+--- exit: 1
+--- stdout
+Plain Fish  (Plainus minimus)
+  Edibility status  edible
+--- stderr
+warning: all data shown above is about to be deleted
+warning: are you sure you want to delete this entry? [y/N]: 
+warning: ><(((o> operation aborted.
+--- after: fish view 1
+Plain Fish  (Plainus minimus)
+  Edibility status  edible
+--- after exit: 0

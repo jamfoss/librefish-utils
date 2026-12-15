@@ -1,0 +1,511 @@
+--- exit: 0
+--- stdout
+{
+	"tables":	["baits", "db_info", "families", "fish", "fish_baits", "fish_lures", "fish_rods", "fish_similar", "genera", "geo_areas", "images", "lures", "rods"],
+	"fields":	[{
+			"id":	"INTEGER"
+		}, {
+			"scientific_name":	"TEXT"
+		}, {
+			"common_name":	"TEXT"
+		}, {
+			"description":	"TEXT"
+		}, {
+			"identification":	"TEXT"
+		}, {
+			"family_id":	"INTEGER"
+		}, {
+			"genus_id":	"INTEGER"
+		}, {
+			"color":	"TEXT"
+		}, {
+			"other_names":	"TEXT"
+		}, {
+			"habitat":	"TEXT"
+		}, {
+			"habitat_type":	"TEXT"
+		}, {
+			"water_type":	"TEXT"
+		}, {
+			"migration":	"TEXT"
+		}, {
+			"water_temp_min":	"REAL"
+		}, {
+			"water_temp_max":	"REAL"
+		}, {
+			"depth_min":	"REAL"
+		}, {
+			"depth_max":	"REAL"
+		}, {
+			"structure":	"TEXT"
+		}, {
+			"activity":	"TEXT"
+		}, {
+			"active_months":	"INTEGER"
+		}, {
+			"behavior":	"TEXT"
+		}, {
+			"speed_min":	"REAL"
+		}, {
+			"speed_max":	"REAL"
+		}, {
+			"social_structure":	"TEXT"
+		}, {
+			"hunting_strategy":	"TEXT"
+		}, {
+			"feeding":	"TEXT"
+		}, {
+			"feeding_zone":	"TEXT"
+		}, {
+			"diet":	"TEXT"
+		}, {
+			"catching":	"TEXT"
+		}, {
+			"catchability":	"INTEGER"
+		}, {
+			"fight":	"INTEGER"
+		}, {
+			"caught_from_land":	"INTEGER"
+		}, {
+			"catching_techniques":	"TEXT"
+		}, {
+			"other_gear":	"TEXT"
+		}, {
+			"handling":	"TEXT"
+		}, {
+			"danger":	"TEXT"
+		}, {
+			"edibility":	"TEXT"
+		}, {
+			"edibility_status":	"TEXT"
+		}, {
+			"size":	"TEXT"
+		}, {
+			"common_weight_min":	"REAL"
+		}, {
+			"common_weight_max":	"REAL"
+		}, {
+			"record_weight":	"REAL"
+		}, {
+			"common_length_min":	"REAL"
+		}, {
+			"common_length_max":	"REAL"
+		}, {
+			"record_length":	"REAL"
+		}, {
+			"lifespan":	"INTEGER"
+		}, {
+			"conservation":	"TEXT"
+		}, {
+			"population_level":	"TEXT"
+		}, {
+			"rarity":	"INTEGER"
+		}, {
+			"sources":	"TEXT"
+		}, {
+			"date_added":	"TEXT"
+		}, {
+			"date_updated":	"TEXT"
+		}],
+	"field_words":	{
+		"habitat_type":	[{
+				"word":	"reef",
+				"meaning":	"coral or rocky reefs"
+			}, {
+				"word":	"kelp_forest",
+				"meaning":	"underwater forests of large brown seaweed"
+			}, {
+				"word":	"riverine",
+				"meaning":	"rivers and streams"
+			}, {
+				"word":	"estuary",
+				"meaning":	"where a river meets the sea"
+			}, {
+				"word":	"open_ocean",
+				"meaning":	"open water far from the coast"
+			}, {
+				"word":	"lake",
+				"meaning":	"lakes and reservoirs"
+			}, {
+				"word":	"pond",
+				"meaning":	"small, shallow still water"
+			}, {
+				"word":	"wetland",
+				"meaning":	"marshes, swamps and bogs"
+			}, {
+				"word":	"mangrove",
+				"meaning":	"coastal forests of salt-tolerant trees standing in the water"
+			}],
+		"water_type":	[{
+				"word":	"marine",
+				"meaning":	"salt water: seas and oceans"
+			}, {
+				"word":	"freshwater",
+				"meaning":	"rivers, streams, lakes and ponds"
+			}, {
+				"word":	"brackish",
+				"meaning":	"a mix of salt and fresh water, such as an estuary"
+			}],
+		"migration":	[{
+				"word":	"anadromous",
+				"meaning":	"lives in the sea, swims up rivers to spawn (salmon, striped bass)"
+			}, {
+				"word":	"catadromous",
+				"meaning":	"lives in fresh water, swims to the sea to spawn (American eel)"
+			}, {
+				"word":	"amphidromous",
+				"meaning":	"moves between fresh and salt water, but not to spawn"
+			}, {
+				"word":	"potamodromous",
+				"meaning":	"migrates within fresh water only"
+			}, {
+				"word":	"oceanodromous",
+				"meaning":	"migrates within the sea only (tuna, bluefish)"
+			}, {
+				"word":	"non_migratory",
+				"meaning":	"stays in one area all its life"
+			}],
+		"activity":	[{
+				"word":	"diurnal",
+				"meaning":	"active by day"
+			}, {
+				"word":	"nocturnal",
+				"meaning":	"active by night"
+			}, {
+				"word":	"crepuscular",
+				"meaning":	"active at dawn and dusk"
+			}, {
+				"word":	"cathemeral",
+				"meaning":	"active at any time, no clear pattern"
+			}, {
+				"word":	"matutinal",
+				"meaning":	"active at dawn only"
+			}, {
+				"word":	"vespertine",
+				"meaning":	"active at dusk only"
+			}],
+		"social_structure":	[{
+				"word":	"solitary",
+				"meaning":	"lives alone"
+			}, {
+				"word":	"shoaling",
+				"meaning":	"stays in loose groups"
+			}, {
+				"word":	"schooling",
+				"meaning":	"swims in tight groups that move together"
+			}, {
+				"word":	"family_groups",
+				"meaning":	"lives in pairs or small family groups"
+			}],
+		"hunting_strategy":	[{
+				"word":	"ambush",
+				"meaning":	"waits hidden, then strikes prey that comes close"
+			}, {
+				"word":	"pursuit",
+				"meaning":	"chases prey down in open water"
+			}, {
+				"word":	"stalking",
+				"meaning":	"follows prey slowly before striking"
+			}, {
+				"word":	"grazing",
+				"meaning":	"picks at plants, algae or small animals on surfaces"
+			}, {
+				"word":	"filter_feeding",
+				"meaning":	"strains plankton out of the water"
+			}, {
+				"word":	"foraging",
+				"meaning":	"searches the bottom for food by smell and taste"
+			}],
+		"feeding_zone":	[{
+				"word":	"benthic",
+				"meaning":	"on the bottom itself"
+			}, {
+				"word":	"demersal",
+				"meaning":	"near the bottom"
+			}, {
+				"word":	"benthopelagic",
+				"meaning":	"near the bottom and in mid-water"
+			}, {
+				"word":	"pelagic",
+				"meaning":	"in open water, well off the bottom"
+			}, {
+				"word":	"surface",
+				"meaning":	"at the surface"
+			}],
+		"diet":	[{
+				"word":	"piscivore",
+				"meaning":	"eats mostly other fish"
+			}, {
+				"word":	"invertivore",
+				"meaning":	"eats invertebrates: crayfish, crabs, shrimp, worms"
+			}, {
+				"word":	"insectivore",
+				"meaning":	"eats mostly insects"
+			}, {
+				"word":	"planktivore",
+				"meaning":	"eats plankton"
+			}, {
+				"word":	"herbivore",
+				"meaning":	"eats plants and algae"
+			}, {
+				"word":	"detritivore",
+				"meaning":	"eats dead plant and animal matter"
+			}, {
+				"word":	"omnivore",
+				"meaning":	"eats both plants and animals"
+			}],
+		"danger":	[{
+				"word":	"harmless",
+				"meaning":	"no danger when handled normally"
+			}, {
+				"word":	"injury",
+				"meaning":	"can cut or stab with teeth, spines or gill covers"
+			}, {
+				"word":	"venomous",
+				"meaning":	"has venomous spines or a venomous bite"
+			}, {
+				"word":	"electric",
+				"meaning":	"can give an electric shock"
+			}],
+		"edibility_status":	[{
+				"word":	"edible",
+				"meaning":	"good to eat"
+			}, {
+				"word":	"edible_with_caution",
+				"meaning":	"safe with care: eating limits, careful cleaning"
+			}, {
+				"word":	"not_recommended",
+				"meaning":	"edible but poor tasting or often unsafe"
+			}, {
+				"word":	"inedible",
+				"meaning":	"not to be eaten"
+			}],
+		"population_level":	[{
+				"word":	"LC",
+				"meaning":	"Least Concern (IUCN Red List)"
+			}, {
+				"word":	"NT",
+				"meaning":	"Near Threatened"
+			}, {
+				"word":	"VU",
+				"meaning":	"Vulnerable"
+			}, {
+				"word":	"EN",
+				"meaning":	"Endangered"
+			}, {
+				"word":	"CR",
+				"meaning":	"Critically Endangered"
+			}, {
+				"word":	"EW",
+				"meaning":	"Extinct in the Wild"
+			}, {
+				"word":	"EX",
+				"meaning":	"Extinct"
+			}, {
+				"word":	"DD",
+				"meaning":	"Data Deficient: not enough data to judge"
+			}, {
+				"word":	"NE",
+				"meaning":	"Not Evaluated"
+			}],
+		"bait_type":	[{
+				"word":	"live",
+				"meaning":	"alive on the hook: minnows, worms, crickets"
+			}, {
+				"word":	"dead",
+				"meaning":	"whole and dead: shiners, shrimp"
+			}, {
+				"word":	"cut",
+				"meaning":	"pieces of fish or squid"
+			}, {
+				"word":	"prepared",
+				"meaning":	"made or mixed: dough bait, cheese, scented pellets"
+			}, {
+				"word":	"plant",
+				"meaning":	"corn, bread, fruit"
+			}],
+		"lure_type":	[{
+				"word":	"crankbait",
+				"meaning":	"hard body with a lip that makes it dive when reeled"
+			}, {
+				"word":	"jerkbait",
+				"meaning":	"long hard minnow shape worked with sharp twitches"
+			}, {
+				"word":	"spinnerbait",
+				"meaning":	"bent wire with spinning blades above a skirted hook"
+			}, {
+				"word":	"buzzbait",
+				"meaning":	"like a spinnerbait, with a propeller that churns the surface"
+			}, {
+				"word":	"spinner",
+				"meaning":	"a blade spinning around a straight wire"
+			}, {
+				"word":	"spoon",
+				"meaning":	"curved metal that wobbles"
+			}, {
+				"word":	"jig",
+				"meaning":	"a weighted head on a hook, often with a skirt or trailer"
+			}, {
+				"word":	"soft_plastic",
+				"meaning":	"soft worms, grubs and creatures, rigged many ways"
+			}, {
+				"word":	"swimbait",
+				"meaning":	"a realistic fish-shaped body that swims"
+			}, {
+				"word":	"topwater",
+				"meaning":	"floats and is worked on the surface: poppers, walkers"
+			}, {
+				"word":	"blade_bait",
+				"meaning":	"a thin metal blade that vibrates"
+			}, {
+				"word":	"fly",
+				"meaning":	"feathers and fur tied on a hook, cast with a fly rod"
+			}, {
+				"word":	"other",
+				"meaning":	"anything else"
+			}],
+		"reel_type":	[{
+				"word":	"spinning",
+				"meaning":	"open reel under the rod; easy to learn, good with light lures"
+			}, {
+				"word":	"baitcasting",
+				"meaning":	"spool on top of the rod; accurate, for heavier lures and line"
+			}, {
+				"word":	"spincast",
+				"meaning":	"closed push-button reel; the simplest to use"
+			}, {
+				"word":	"conventional",
+				"meaning":	"strong spool on top of the rod, for trolling and big fish"
+			}, {
+				"word":	"fly",
+				"meaning":	"holds fly line, whose weight carries the cast"
+			}, {
+				"word":	"none",
+				"meaning":	"a fixed line with no reel: cane pole, tenkara"
+			}],
+		"line_type":	[{
+				"word":	"monofilament",
+				"meaning":	"one strand of nylon; stretches, cheap, easy to knot"
+			}, {
+				"word":	"fluorocarbon",
+				"meaning":	"nearly invisible underwater, sinks, resists scrapes"
+			}, {
+				"word":	"braid",
+				"meaning":	"woven fibers; no stretch, very thin for its strength"
+			}, {
+				"word":	"fly_line",
+				"meaning":	"thick coated line whose weight casts the fly"
+			}],
+		"leader_type":	[{
+				"word":	"monofilament",
+				"meaning":	"absorbs shocks, cheap"
+			}, {
+				"word":	"fluorocarbon",
+				"meaning":	"hard to see, resists scrapes from rocks and teeth"
+			}, {
+				"word":	"wire",
+				"meaning":	"steel or titanium; sharp teeth cannot cut it"
+			}],
+		"hook_type":	[{
+				"word":	"j",
+				"meaning":	"the classic J shape"
+			}, {
+				"word":	"circle",
+				"meaning":	"point turned in; hooks the corner of the mouth, good for release"
+			}, {
+				"word":	"octopus",
+				"meaning":	"short shank, eye bent back; for live bait"
+			}, {
+				"word":	"treble",
+				"meaning":	"three points on one shank; used on lures"
+			}, {
+				"word":	"aberdeen",
+				"meaning":	"long thin wire; for light bait, bends free from snags"
+			}, {
+				"word":	"worm",
+				"meaning":	"offset shank for rigging soft plastics weedless"
+			}, {
+				"word":	"jig",
+				"meaning":	"bent 90 degrees at the eye, molded into jig heads"
+			}, {
+				"word":	"other",
+				"meaning":	"anything else"
+			}],
+		"hook_size":	[{
+				"word":	"32"
+			}, {
+				"word":	"30"
+			}, {
+				"word":	"28"
+			}, {
+				"word":	"26"
+			}, {
+				"word":	"24"
+			}, {
+				"word":	"22"
+			}, {
+				"word":	"20"
+			}, {
+				"word":	"18"
+			}, {
+				"word":	"16"
+			}, {
+				"word":	"14"
+			}, {
+				"word":	"12"
+			}, {
+				"word":	"10"
+			}, {
+				"word":	"8"
+			}, {
+				"word":	"6"
+			}, {
+				"word":	"4"
+			}, {
+				"word":	"2"
+			}, {
+				"word":	"1"
+			}, {
+				"word":	"1/0"
+			}, {
+				"word":	"2/0"
+			}, {
+				"word":	"3/0"
+			}, {
+				"word":	"4/0"
+			}, {
+				"word":	"5/0"
+			}, {
+				"word":	"6/0"
+			}, {
+				"word":	"7/0"
+			}, {
+				"word":	"8/0"
+			}, {
+				"word":	"9/0"
+			}, {
+				"word":	"10/0"
+			}, {
+				"word":	"11/0"
+			}, {
+				"word":	"12/0"
+			}, {
+				"word":	"13/0"
+			}, {
+				"word":	"14/0"
+			}, {
+				"word":	"15/0"
+			}, {
+				"word":	"16/0"
+			}, {
+				"word":	"17/0"
+			}, {
+				"word":	"18/0"
+			}, {
+				"word":	"19/0"
+			}, {
+				"word":	"20/0"
+			}]
+	}
+}
+--- stderr

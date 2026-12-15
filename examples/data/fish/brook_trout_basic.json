@@ -1,0 +1,24 @@
+{
+  "scientific_name": "Salvelinus fontinalis",
+  "common_name": "Brook Trout",
+  "family": "Salmonidae",
+  "genus": "Salvelinus",
+  "description": "A small char native to cold streams, ponds and lakes of eastern North America, from Hudson Bay south through the Appalachians.",
+  "water_type": "freshwater",
+  "habitat_type": "riverine",
+  "water_temp_min": 10.0,
+  "water_temp_max": 16.0,
+  "diet": "insectivore",
+  "edibility_status": "edible",
+  "common_length_min": 15.0,
+  "common_length_max": 30.0,
+  "population_level": "LC",
+  "baits": [
+    "red worm",
+    "mealworm"
+  ],
+  "rods": [
+    "5 ft 6 in ultralight spinning",
+    "9 ft 5-weight fly rod"
+  ]
+}

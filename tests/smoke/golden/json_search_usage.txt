@@ -1,0 +1,10 @@
+--- exit: 2
+--- stdout
+{
+	"error":	{
+		"code":	"usage",
+		"exit_code":	2,
+		"message":	"no keyword or pattern provided for search"
+	}
+}
+--- stderr

@@ -1,0 +1,12 @@
+--- exit: 0
+--- stdout
+success: ><(((o> initialized database: <WORK>/run/check_after_fill/fish.db
+--- stderr
+--- after: check
+Database check: <WORK>/run/check_after_fill/fish.db
+  file integrity           ok
+  links between tables     ok
+
+Notes (not errors):
+  none
+--- after exit: 0

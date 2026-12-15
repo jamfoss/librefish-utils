@@ -1,0 +1,11 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added fish entry 5 from file: <WORK>/str_num_ok.json
+--- stderr
+--- after: --json fish view 5
+{
+	"scientific_name":	"Speedus numerus",
+	"common_name":	"Test",
+	"speed_max":	12.5
+}
+--- after exit: 0

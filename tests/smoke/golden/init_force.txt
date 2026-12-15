@@ -1,0 +1,6 @@
+--- exit: 0
+--- stdout
+success: ><(((o> initialized database: <WORK>/run/init_force/fish.db
+--- stderr
+--- after: fish list
+--- after exit: 0

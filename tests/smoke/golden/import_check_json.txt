@@ -1,0 +1,36 @@
+--- exit: 0
+--- stdout
+{
+	"result":	"checked",
+	"would_add":	{
+		"fish":	0,
+		"families":	0,
+		"genera":	0,
+		"baits":	12,
+		"lures":	11,
+		"rods":	5
+	},
+	"unchanged":	{
+		"fish":	0,
+		"families":	0,
+		"genera":	0,
+		"baits":	0,
+		"lures":	0,
+		"rods":	0
+	},
+	"conflicts":	{
+		"fish":	0,
+		"families":	0,
+		"genera":	0,
+		"baits":	0,
+		"lures":	0,
+		"rods":	1
+	},
+	"conflict_list":	[{
+			"type":	"rod",
+			"name":	"7 ft medium-heavy baitcasting",
+			"id":	1,
+			"differs":	"description"
+		}]
+}
+--- stderr

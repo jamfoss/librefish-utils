@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> an entry of rods is not an object

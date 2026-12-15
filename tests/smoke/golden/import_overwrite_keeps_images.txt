@@ -1,0 +1,13 @@
+--- exit: 0
+--- stdout
+success: ><(((o> overwrote fish entry 4 from file: <WORK>/in/fish4_no_images.json
+--- stderr
+--- after: fish view 4
+poopfish  (poopius fishus)
+  Rarity         2
+  Thumbnail      fish.png (image/png)
+  Primary photo  fish.jpg (image/jpeg)
+  Photos         2
+    fish.webp (image/webp)
+    fish.png (image/png)  side view
+--- after exit: 0

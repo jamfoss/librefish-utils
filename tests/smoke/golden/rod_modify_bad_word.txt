@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'rope' is not a valid line_type
+hint: use one of: monofilament, fluorocarbon, braid, fly_line ('librefish --help-more line_type' shows what each one means)

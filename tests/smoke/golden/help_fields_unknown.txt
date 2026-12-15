@@ -1,0 +1,5 @@
+--- exit: 3
+--- stdout
+--- stderr
+error: ><(((o> field 'color' has no word list
+hint: 'librefish --help-more fields' lists the fields that have one

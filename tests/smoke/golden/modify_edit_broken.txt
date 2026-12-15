@@ -1,0 +1,12 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> not a valid JSON object: <WORK>/tmp/librefish_edit_<PID>.tmp.json
+hint: edits remain accessible at path <WORK>/tmp/librefish_edit_<PID>.tmp.json and can be applied using 'librefish fish modify 1 --from <WORK>/tmp/librefish_edit_<PID>.tmp.json'
+--- after: --json fish view 1
+{
+	"scientific_name":	"Plainus minimus",
+	"common_name":	"Plain Fish",
+	"edibility_status":	"edible"
+}
+--- after exit: 0

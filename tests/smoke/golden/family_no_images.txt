@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> unknown field 'thumbnail' for a family
+hint: a family takes: name, description

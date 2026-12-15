@@ -1,0 +1,33 @@
+--- exit: 0
+--- stdout
+{
+	"scientific_name":	"poopius fishus",
+	"common_name":	"poopfish",
+	"description":	"a stinky big fish",
+	"color":	"brown",
+	"catching":	"put poot in the water and youll catch it",
+	"rarity":	8,
+	"family":	"poopius",
+	"genus":	"stinkus",
+	"baits":	["cornmeal"],
+	"lures":	["bighook"],
+	"thumbnail":	{
+		"filename":	"fish.png",
+		"mime":	"image/png"
+	},
+	"primary_photo":	{
+		"filename":	"fish.jpg",
+		"mime":	"image/jpeg"
+	},
+	"photos":	[{
+			"id":	1,
+			"filename":	"fish.webp",
+			"mime":	"image/webp"
+		}, {
+			"id":	2,
+			"filename":	"fish.png",
+			"mime":	"image/png",
+			"caption":	"side view"
+		}]
+}
+--- stderr

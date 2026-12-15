@@ -1,0 +1,8 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> invalid value for active_months
+hint: provide an array of month numbers 1-12, each listed only once
+--- after: fish info 5
+error: ><(((o> no fish matching identifier '5'
+--- after exit: 3

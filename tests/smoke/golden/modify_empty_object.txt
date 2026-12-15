@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> file contains no fields: <WORK>/in/modify_empty_object.json

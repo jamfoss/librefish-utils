@@ -1,0 +1,20 @@
+--- exit: 1
+--- stdout
+Usage: librefish fish search <keyword | pattern> [OPTIONS]
+
+Find entries in fish matching a keyword or pattern.
+
+    -h, --help                show this help message and exit
+    -f, --fields=<str>        filter displayed results by column name
+    -G, --disable-globbing    disable globbing patterns, find text anywhere in any case
+
+Examples:
+  librefish fish search '*Bass*'
+  librefish fish search -G worm --fields 'id,common_name'
+  librefish fish search 'Bass' -G
+  librefish --json --include-null fish search 'Striper' \
+    --fields 'id,common_name' \
+    --disable-globbing
+
+--- stderr
+error: unknown option `--limit`

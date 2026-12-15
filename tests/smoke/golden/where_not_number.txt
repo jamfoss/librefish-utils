@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> --where rarity=many: rarity expects a number

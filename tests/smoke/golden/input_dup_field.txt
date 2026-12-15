@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> field provided more than once: color

@@ -1,0 +1,15 @@
+--- exit: 2
+--- stdout
+Usage: librefish search <keyword | pattern> [OPTIONS]
+
+Find all entries matching a keyword or pattern.
+
+    -h, --help                show this help message and exit
+    -G, --disable-globbing    find the text anywhere, in any case, instead of a * and ? pattern
+
+Examples:
+  librefish search '*Bass*'
+  librefish search -G spinning
+
+--- stderr
+error: ><(((o> no keyword or pattern provided for search

@@ -1,0 +1,5 @@
+--- exit: 3
+--- stdout
+--- stderr
+error: ><(((o> no rod matching '99'
+hint: 'librefish rod list' lists them

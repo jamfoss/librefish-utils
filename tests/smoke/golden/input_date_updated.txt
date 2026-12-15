@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> field 'date_updated' is automatically managed and cannot be changed

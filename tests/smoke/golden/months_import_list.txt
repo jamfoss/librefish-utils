@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added fish entry 5 from file: <WORK>/months_import_list.json
+--- stderr
+--- after: fish info 5
+Import list  (Testus list)
+  Active months  April, May, June
+--- after exit: 0

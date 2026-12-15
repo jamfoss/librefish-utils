@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>librefish-img.1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LIBREFISH-IMG</h1>
+<p class="date">December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#name" id="toc-name">NAME</a></li>
+<li><a href="#synopsis" id="toc-synopsis">SYNOPSIS</a></li>
+<li><a href="#description" id="toc-description">DESCRIPTION</a></li>
+<li><a href="#options" id="toc-options">OPTIONS</a></li>
+<li><a href="#examples" id="toc-examples">EXAMPLES</a></li>
+<li><a href="#exit-status" id="toc-exit-status">EXIT STATUS</a></li>
+<li><a href="#environment" id="toc-environment">ENVIRONMENT</a></li>
+<li><a href="#notes" id="toc-notes">NOTES</a></li>
+<li><a href="#author" id="toc-author">AUTHOR</a></li>
+<li><a href="#bugs" id="toc-bugs">BUGS</a></li>
+<li><a href="#copyright" id="toc-copyright">COPYRIGHT</a></li>
+<li><a href="#see-also" id="toc-see-also">SEE ALSO</a></li>
+</ul>
+</nav>
+<!--
+Man page source. 'make docs' builds docs/librefish-img.1 and its HTML from this file:
+edit this one, never those two.
+-->
+<h1 id="name">NAME</h1>
+<p>librefish-img - helper script for the 'librefish' command used to
+process and render images to the screen in a terminal</p>
+<h1 id="synopsis">SYNOPSIS</h1>
+<p><strong>librefish-img</strong> [<em>LIBREFISH-ARGUMENTS</em>]...</p>
+<h1 id="description">DESCRIPTION</h1>
+<p><strong>librefish-img</strong> is used in place of
+<strong>librefish</strong>(1) and takes exactly the same arguments. It
+shows the images of an entry as pictures in the terminal, drawn by
+<strong>chafa</strong>(1).</p>
+<p>Due to portability and dependency constraints in the core program,
+<strong>librefish</strong> itself never draws images, only represents
+images as base64 text data. The <strong>view</strong> subcommand with
+<strong>-I</strong> prints each image as a block of base64 text, between
+a <strong>-----BEGIN TERMINAL IMAGE</strong> and an <strong>-----END
+TERMINAL IMAGE-----</strong> line. <strong>librefish-img</strong> runs
+<strong>librefish</strong>, decodes every block into a picture, and
+leaves the rest of the text as it is.</p>
+<p>Pictures are only drawn when all of these are true:</p>
+<ul>
+<li>the command is <strong>view</strong> (of any table) with the flag
+<strong>-I</strong> or <strong>--include-images</strong></li>
+<li>the output goes to a terminal, not to a file or another program</li>
+<li>the <strong>--json</strong> flag is not also used</li>
+</ul>
+<p>In every other case <strong>librefish-img</strong> simply becomes
+<strong>librefish</strong>: the output, questions, text editor and exit
+status are the same. It is safe to use as an alias (see
+<strong>EXAMPLES</strong>).</p>
+<p>Long output is shown in <strong>less</strong>(1), which can only
+display text, so pictures are then drawn with colored characters. Set
+<strong>LIBREFISH_PAGER</strong> to <strong>0</strong> to let
+<strong>chafa</strong> use the sharper image formats that some terminals
+support.</p>
+<ul>
+<li>Many modern terminals are often able to render and display the exact
+images (with no data loss, rendering or ANSI-conversion) using
+<strong>chafa</strong>(1).</li>
+</ul>
+<h1 id="options">OPTIONS</h1>
+<p><strong>librefish-img</strong> has no options of its own. All of
+them, also <strong>--help</strong> and <strong>--version</strong>, are
+passed to <strong>librefish</strong>: see <strong>librefish</strong>(1).
+It is set up with the variables under <strong>ENVIRONMENT</strong>.</p>
+<h1 id="examples">EXAMPLES</h1>
+<p>Show a fish with its pictures:</p>
+<pre><code>$ librefish-img -p fish.db fish view 3 -I</code></pre>
+<p>Use it for every <strong>librefish</strong> command, for example in
+<em>~/.bashrc</em>:</p>
+<pre><code>alias librefish=&#39;librefish-img&#39;</code></pre>
+<p>Draw larger pictures, without the pager:</p>
+<pre><code>$ LIBREFISH_IMAGE_SIZE=100x50 LIBREFISH_PAGER=0 librefish-img fish view 3 -I</code></pre>
+<p>Show a random fish with its pictures:</p>
+<pre><code>$ librefish-img fish view &quot;$(librefish -j fish list | jq &#39;.[].id&#39; | shuf -n 1)&quot; -I</code></pre>
+<h1 id="exit-status">EXIT STATUS</h1>
+<p>The exit status of <strong>librefish</strong> (see
+<strong>librefish</strong>(1)), or:</p>
+<dl>
+<dt><strong>1</strong></dt>
+<dd>
+<strong>librefish</strong> could not be started.
+</dd>
+</dl>
+<p>A picture that cannot be drawn is not an error. One line takes its
+place, for example when <strong>chafa</strong> is not installed:</p>
+<pre><code>[thumbnail: bass.png, install chafa to see it]</code></pre>
+<h1 id="environment">ENVIRONMENT</h1>
+<dl>
+<dt><strong>LIBREFISH_BIN</strong></dt>
+<dd>
+The <strong>librefish</strong> program to run. The default is the one in
+the same folder as <strong>librefish-img</strong>, then the one in the
+folder above it (a build in the source repository), then the one in
+<strong>PATH</strong>.
+</dd>
+<dt><strong>LIBREFISH_IMAGE_SIZE</strong></dt>
+<dd>
+The largest size of a picture, as <em>COLUMNS</em>x<em>ROWS</em> of the
+terminal. The default is <strong>60x30</strong>.
+</dd>
+<dt><strong>LIBREFISH_PAGER</strong></dt>
+<dd>
+<strong>0</strong> prints directly to the terminal instead of through
+<strong>less</strong>.
+</dd>
+</dl>
+<p>The variables of <strong>librefish</strong>, such as
+<strong>LIBREFISH_DB_PATH</strong>, work as usual.</p>
+<h1 id="notes">NOTES</h1>
+<p>Needs Python 3. <strong>chafa</strong> and <strong>less</strong> are
+optional: without <strong>less</strong>, the output is printed
+directly.</p>
+<h1 id="author">AUTHOR</h1>
+<p>Jacob A. Marino (JX) - dev@jamfoss.com, <a
+href="https://github.com/openjx"
+class="uri">https://github.com/openjx</a></p>
+<h1 id="bugs">BUGS</h1>
+<p>Please report all bugs, issues and other findings in the 'issues' tab
+of the project repository, hosted on GitHub: <a
+href="https://github.com/jamfoss/librefish-utils"
+class="uri">https://github.com/jamfoss/librefish-utils</a>.</p>
+<h1 id="copyright">COPYRIGHT</h1>
+<p>Copyright 2026 Jacob A. Marino (JX), jamfoss.com. Licensed under the
+Apache License 2.0: see the file 'LICENSE' in the source code
+repository, <a href="https://github.com/jamfoss/librefish-utils"
+class="uri">https://github.com/jamfoss/librefish-utils</a>.</p>
+<h1 id="see-also">SEE ALSO</h1>
+<p><strong>librefish</strong>(1), <strong>librefish-yaml</strong>(1),
+<strong>chafa</strong>(1), <strong>less</strong>(1)</p>
+</body>
+</html>

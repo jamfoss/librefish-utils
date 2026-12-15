@@ -1,0 +1,12 @@
+--- exit: 0
+--- stdout
+cane pole  (rod 2)
+  Reel type  none
+  Line type  monofilament
+success: ><(((o> deleted rod: 2
+--- stderr
+warning: rod data shown above is about to be deleted, 0 fish use it
+warning: are you sure you want to delete this rod data? [y/N]: --- after: rod list
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+--- after exit: 0

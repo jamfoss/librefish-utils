@@ -1,0 +1,22 @@
+--- exit: 0
+--- stdout
+-----BEGIN TERMINAL IMAGE thumbnail image/png fish.png-----
+iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR42mOUm/CfgYGBiYGBgYGB
+AQATZQGxJ5766AAAAABJRU5ErkJggg==
+-----END TERMINAL IMAGE-----
+
+poopfish  (poopius fishus)
+  Description    a stinky big fish
+  Color          brown
+  Catching       put poot in the water and youll catch it
+  Rarity         8
+  Family         poopius
+  Genus          stinkus
+  Baits          cornmeal
+  Lures          bighook
+  Thumbnail      fish.png (image/png)
+  Primary photo  fish.jpg (image/jpeg)
+  Photos         2
+    fish.webp (image/webp)
+    fish.png (image/png)  side view
+--- stderr

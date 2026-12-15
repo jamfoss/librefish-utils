@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> photo 1 is not a photo of rod 1
+hint: 'librefish rod view 1' lists the photo ids

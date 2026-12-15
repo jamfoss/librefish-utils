@@ -1,0 +1,18 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added rod 3 '5 ft 6 in ultralight spinning' from file: <WORK>/in/rod_add.json
+--- stderr
+--- after: rod view 3
+5 ft 6 in ultralight spinning  (rod 3)
+  Reel type        spinning
+  Rod length min   168 cm
+  Rod length max   168 cm
+  Lure weight min  1 g
+  Lure weight max  7 g
+  Line type        monofilament
+  Line test min    0.9 kg
+  Line test max    2.7 kg
+  Hook type        aberdeen
+  Hook size min    10
+  Hook size max    6
+--- after exit: 0

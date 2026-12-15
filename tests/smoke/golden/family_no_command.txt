@@ -1,0 +1,24 @@
+--- exit: 2
+--- stdout
+Usage: librefish family <command> [<args> | [OPTIONS]]
+
+Fish families, shared by the fish in them
+
+Commands:
+    list       List entries in family and optionally apply filters
+    search     Find entries in family matching a keyword or pattern
+    view       View an entry in family
+    add        Add an entry in family using a text editor with an empty template
+    import     Import entry data to family from JSON files
+    modify     Modify an entry in family, either in the editor or from a file
+    delete     Delete an entry in family
+    export     Export an entry from family in JSON format
+    template   Generate a template for editing and importing family entry data
+
+Fields:
+    name, description
+
+'librefish family <command> -h' shows the options of one command;
+'librefish --help-more fields' explains words, parameters, and data types.
+--- stderr
+error: ><(((o> no subcommand given for family

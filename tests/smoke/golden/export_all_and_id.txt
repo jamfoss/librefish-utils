@@ -1,0 +1,17 @@
+--- exit: 2
+--- stdout
+Usage: librefish export [OPTIONS]
+
+Export all database entries as a single JSON bundle.
+
+    -h, --help            show this help message and exit
+    -o, --output=<str>    write data to a file instead of stdout
+    --no-images           exclude images from export
+
+Examples:
+  librefish export -o fishdb.json
+  librefish export -o fishdb.json --no-images
+
+--- stderr
+error: ><(((o> unexpected argument provided: 3
+hint: 'librefish export' writes the entire database to a JSON bundle file - export a single entry using the command 'librefish <entity> export <id | unique_name>'

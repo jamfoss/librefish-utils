@@ -1,0 +1,5 @@
+--- exit: 1
+--- stdout
+--- stderr
+error: ><(((o> database file does not exist or cannot be opened for read: <WORK>/no_such.db
+hint: create a new database with: 'librefish -p <WORK>/no_such.db init'

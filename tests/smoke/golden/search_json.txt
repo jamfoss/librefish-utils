@@ -1,0 +1,14 @@
+--- exit: 0
+--- stdout
+{
+	"results":	[{
+			"id":	4,
+			"common_name":	"poopfish",
+			"scientific_name":	"poopius fishus",
+			"description":	"a stinky big fish",
+			"baits":	["cornmeal"],
+			"lures":	["bighook"]
+		}],
+	"matches_found":	1
+}
+--- stderr

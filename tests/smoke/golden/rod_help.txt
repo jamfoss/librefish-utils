@@ -1,0 +1,23 @@
+--- exit: 0
+--- stdout
+Usage: librefish rod <command> [<args> | [OPTIONS]]
+
+Rods with their reel, line, leader and hooks, shared by every fish it suits
+
+Commands:
+    list       List entries in rod and optionally apply filters
+    search     Find entries in rod matching a keyword or pattern
+    view       View an entry in rod
+    add        Add an entry in rod using a text editor with an empty template
+    import     Import entry data to rod from JSON files
+    modify     Modify an entry in rod, either in the editor or from a file
+    delete     Delete an entry in rod
+    export     Export an entry from rod in JSON format
+    template   Generate a template for editing and importing rod entry data
+
+Fields:
+    name, reel_type, technique, rod_length_min, rod_length_max, lure_weight_min, lure_weight_max, line_type, line_test_min, line_test_max, fly_line_weight_min, fly_line_weight_max, leader_type, leader_test, hook_type, hook_size_min, hook_size_max, description, thumbnail, primary_photo, photos
+
+'librefish rod <command> -h' shows the options of one command;
+'librefish --help-more fields' explains words, parameters, and data types.
+--- stderr

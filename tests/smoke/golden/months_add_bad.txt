@@ -1,0 +1,6 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> invalid value for active_months
+hint: provide an array of month numbers 1-12, each listed only once
+hint: edits remain accessible at path <WORK>/tmp/librefish_edit_<PID>.tmp.json and can be imported using 'librefish fish import <WORK>/tmp/librefish_edit_<PID>.tmp.json'

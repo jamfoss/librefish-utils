@@ -1,0 +1,17 @@
+--- exit: 2
+--- stdout
+Usage: librefish fish add [OPTIONS]
+
+Add an entry in fish using a text editor with an empty template.
+
+    -h, --help            show this help message and exit
+    -e, --editor=<str>    text editor program to use
+
+Examples:
+  librefish fish add
+  librefish fish add --editor nano
+  EDITOR=vim librefish fish add
+
+--- stderr
+error: ><(((o> unexpected arguments provided: <WORK>/in/add_ok.json
+hint: add automatically opens an empty data template file in the default text editor, use 'librefish fish import [FILE]' to add data from a file

@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> a fish needs a scientific_name
+hint: edits remain accessible at path <WORK>/tmp/librefish_edit_<PID>.tmp.json and can be imported using 'librefish fish import <WORK>/tmp/librefish_edit_<PID>.tmp.json'

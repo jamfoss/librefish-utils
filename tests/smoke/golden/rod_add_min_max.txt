@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> failed to add rod 'x rod': invalid value
+hint: a number is out of range, or a min is over its max

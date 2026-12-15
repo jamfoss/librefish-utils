@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> not a valid JSON object: <WORK>/in/modify_bad_json.json

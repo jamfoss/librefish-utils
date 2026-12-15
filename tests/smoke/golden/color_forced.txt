@@ -1,0 +1,31 @@
+--- exit: 0
+--- stdout
+[1;93mFish[0m[90m (4)[0m
+[1;4;36mId  [0m[1;4;36mCommon name      [0m[1;4;36mScientific name[0m
+[32m1   [0m[32mPlain Fish       [0m[32mPlainus minimus[0m
+[32m2   [0m[32mMystery Fish     [0m[32mMysterius incompletus[0m
+[32m3   [0m[32mLargemouth Bass  [0m[32mMicropterus salmoides[0m
+[32m4   [0m[32mpoopfish         [0m[32mpoopius fishus[0m
+[1;93m
+Families[0m[90m (2)[0m
+[1;4;36mId  [0m[1;4;36mName[0m
+[32m1   [0m[32mBass[0m
+[32m2   [0m[32mpoopius[0m
+[1;93m
+Genera[0m[90m (1)[0m
+[1;4;36mId  [0m[1;4;36mName[0m
+[32m1   [0m[32mstinkus[0m
+[1;93m
+Baits[0m[90m (1)[0m
+[1;4;36mId  [0m[1;4;36mName      [0m[1;4;36mBait type[0m
+[32m1   [0m[32mcornmeal  [0m[32m[0m
+[1;93m
+Lures[0m[90m (1)[0m
+[1;4;36mId  [0m[1;4;36mName     [0m[1;4;36mLure type[0m
+[32m1   [0m[32mbighook  [0m[32mjig[0m
+[1;93m
+Rods[0m[90m (2)[0m
+[1;4;36mId  [0m[1;4;36mName                           [0m[1;4;36mReel type[0m
+[32m1   [0m[32m7 ft medium-heavy baitcasting  [0m[32mbaitcasting[0m
+[32m2   [0m[32mcane pole                      [0m[32mnone[0m
+--- stderr

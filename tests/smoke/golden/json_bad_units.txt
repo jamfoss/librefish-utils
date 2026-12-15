@@ -1,0 +1,10 @@
+--- exit: 2
+--- stdout
+{
+	"error":	{
+		"code":	"usage",
+		"exit_code":	2,
+		"message":	"invalid unit display type specified: furlongs"
+	}
+}
+--- stderr

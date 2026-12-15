@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> field 'similar_species' expects a scientific name or a list of them

@@ -1,0 +1,11 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added lure 2 'jig one' from file: <WORK>/in/lures_list.json
+success: ><(((o> added lure 3 'spoon one' from file: <WORK>/in/lures_list.json
+--- stderr
+--- after: lure list
+Id  Name       Lure type
+1   bighook    jig
+2   jig one    jig
+3   spoon one  spoon
+--- after exit: 0

@@ -1,0 +1,10 @@
+--- exit: 0
+--- stdout
+success: ><(((o> updated fish entry 3 from file: <WORK>/in/fish_rods_new.json
+--- stderr
+--- after: rod list
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+2   cane pole                      none
+3   surf rod                       
+--- after exit: 0

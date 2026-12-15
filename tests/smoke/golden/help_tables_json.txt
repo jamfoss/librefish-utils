@@ -1,0 +1,6 @@
+--- exit: 0
+--- stdout
+{
+	"tables":	["baits", "db_info", "families", "fish", "fish_baits", "fish_lures", "fish_rods", "fish_similar", "genera", "geo_areas", "images", "lures", "rods"]
+}
+--- stderr

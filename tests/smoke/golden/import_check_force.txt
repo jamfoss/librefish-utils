@@ -1,0 +1,14 @@
+--- exit: 0
+--- stdout
+check only, nothing was written
+  would add  1 fish
+  unchanged  none
+  conflicts  none
+--- stderr
+--- after: fish list
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+--- after exit: 0

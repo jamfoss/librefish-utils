@@ -1,0 +1,19 @@
+--- exit: 0
+--- stdout
+LibreFish ><(((o>
+  Database file              <WORK>/shared.db
+  Database schema version    1
+  Database size              131072
+  Number of database tables  13
+  Number of fish             4
+  Number of fish families    2
+  Number of lures            1
+  Number of baits            1
+  Number of rods             2
+  Sqlite version             3.51.3
+  Binary name                librefish
+  Binary version             0.1.0
+  Author                     Jacob Marino (JX)
+  Website url                https://librefish.org
+  Source code url            https://github.com/jamfoss/librefish-utils
+--- stderr

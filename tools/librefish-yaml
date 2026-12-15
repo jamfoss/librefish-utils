@@ -1,0 +1,367 @@
+#!/bin/sh
+# librefish-yaml - YAML <-> JSON for LibreFish data files, and checking them
+# against librefish itself.
+#
+# The LibreFish data repository stores every entry as a YAML file (easy to
+# read and review); librefish imports JSON. This script converts between the
+# two with yq (mikefarah's yq, YAML 1.2 rules: "NO", "yes" and "1:30" stay
+# text) and checks files the way the real import would.
+#
+# Usage:
+#   librefish-yaml template TABLE          an empty entry as YAML, with a
+#                                          comment on every field
+#   librefish-yaml to-json FILE.yaml       YAML -> JSON (stdout)
+#   librefish-yaml to-yaml FILE.json       JSON -> YAML (stdout)
+#   librefish-yaml check FILE.yaml...      safety checks + 'librefish import
+#                                          --check' on a fresh test database
+#   librefish-yaml build DATA_DIR DB       a database from a whole data
+#                                          folder (the staging build)
+#
+# TABLE is fish, rod, lure, bait, family or genus. For check, a file's table
+# comes from its folder: data/fish/..., data/rods/..., data/families/... .
+#
+# Environment:
+#   LIBREFISH_BIN   the librefish program (default: next to this script,
+#                   then the repository root, then PATH)
+#
+# Needs: yq (https://github.com/mikefarah/yq), librefish. Plain POSIX sh.
+# Exit status: 0 success, 1 a check or conversion failed, 2 bad usage.
+set -u
+
+PROG=librefish-yaml
+
+die() {
+    echo "$PROG: $*" >&2
+    exit 1
+}
+
+# The usage text is the comment at the top of this file
+show_usage() {
+    sed -n '/^# Usage:/,/^# Environment:/p' "$0" | sed '$d; s/^# \{0,1\}//'
+}
+
+# Bad usage: the same text as an error
+usage() {
+    show_usage >&2
+    exit 2
+}
+
+# ---- Finding the tools ----
+
+# librefish: $LIBREFISH_BIN, else beside this script (installed together),
+# else the repository root (this script in tools/), else PATH
+find_librefish() {
+    if [ -n "${LIBREFISH_BIN:-}" ]; then
+        echo "$LIBREFISH_BIN"
+        return
+    fi
+
+    here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+    for candidate in "$here/librefish" "$here/../librefish"; do
+        if [ -x "$candidate" ] && [ -f "$candidate" ]; then
+            echo "$candidate"
+            return
+        fi
+    done
+
+    echo librefish
+}
+
+need_yq() {
+    command -v yq >/dev/null 2>&1 ||
+        die "yq is required: https://github.com/mikefarah/yq (Fedora: dnf install yq)"
+    # Another program is also called yq (a Python wrapper of jq, with
+    # different options and YAML 1.1 rules): only mikefarah's will do
+    yq --version 2>/dev/null | grep -q mikefarah ||
+        die "this yq is not mikefarah's yq (https://github.com/mikefarah/yq)"
+}
+
+need_librefish() {
+    LF=$(find_librefish)
+    "$LF" --version >/dev/null 2>&1 ||
+        die "cannot run librefish ($LF): set LIBREFISH_BIN or put it in PATH"
+}
+
+# A temporary folder, removed when the script ends
+make_work() {
+    WORK=$(mktemp -d "${TMPDIR:-/tmp}/librefish-yaml.XXXXXX") ||
+        die "cannot create a temporary folder"
+    trap 'rm -rf "$WORK"' EXIT
+    trap 'exit 1' HUP INT TERM
+}
+
+# ---- What a file is ----
+
+# The table of a data file, from its folder name
+table_of() {
+    case "$1" in
+    */fish/*) echo fish ;;
+    */rods/*) echo rod ;;
+    */lures/*) echo lure ;;
+    */baits/*) echo bait ;;
+    */families/*) echo family ;;
+    */genera/*) echo genus ;;
+    *) echo "" ;;
+    esac
+}
+
+# Units and notes for fields whose value alone does not say enough
+field_note() {
+    case "$1" in
+    scientific_name) echo "required; Genus species, e.g. Micropterus salmoides" ;;
+    common_name) echo "required" ;;
+    name) echo "required; unique, not only digits" ;;
+    family | genus) echo "a name; created if new" ;;
+    other_names) echo "names as usually written (Title Case), comma-separated" ;;
+    structure | catching_techniques | other_gear | technique)
+        echo "lowercase text" ;;
+    water_temp_min | water_temp_max) echo "degrees C, -5 to 50" ;;
+    depth_min | depth_max | running_depth_min | running_depth_max)
+        echo "meters" ;;
+    speed_min | speed_max) echo "km/h, 0 to 150" ;;
+    common_weight_min | common_weight_max | record_weight)
+        echo "kg, over 0, up to 25000" ;;
+    common_length_min | common_length_max | record_length)
+        echo "cm, over 0, up to 2500" ;;
+    rod_length_min | rod_length_max) echo "cm" ;;
+    weight_min | weight_max | lure_weight_min | lure_weight_max) echo "grams" ;;
+    line_test_min | line_test_max | leader_test) echo "kg" ;;
+    fly_line_weight_min | fly_line_weight_max) echo "1 to 15" ;;
+    lifespan) echo "years, 1 to 1000" ;;
+    catchability | fight | rarity) echo "1 to 10" ;;
+    caught_from_land) echo "1 = yes, 0 = no" ;;
+    active_months) echo "list of month numbers, e.g. [4, 5, 6]" ;;
+    rods | lures | baits) echo "list of names (entries of that table)" ;;
+    similar_species) echo "list of scientific names in this database" ;;
+    geo) echo "list of {latitude, longitude, radius_meters, label, country}" ;;
+    thumbnail | primary_photo) echo "image file path (PNG, JPEG or WebP)" ;;
+    photos) echo "list of image paths, or {file, caption}" ;;
+    sources) echo "one source per line: Publisher, title: link (see docs/SOURCES.md)" ;;
+    *) echo "" ;;
+    esac
+}
+
+# The shape of a long text field, shown above it in the template (the same
+# shapes as the data repo's docs/FIELD_STYLE.md). Empty for other fields.
+text_shape() {
+    case "$1" in
+    description) echo "what it is (one line), where it lives, why anglers care" ;;
+    identification) echo "body shape, then colors and markings, then how to tell it from look-alikes" ;;
+    color) echo "main colors and patterns, then how they vary (young, water clarity, spawning)" ;;
+    habitat) echo "the kind of water, then the spots in it (cover, bottom, depth), then seasonal moves" ;;
+    behavior) echo "alone or in groups, active times, seasonal patterns, spawning" ;;
+    feeding) echo "what adults eat (and the young, if different), how it hunts, when it feeds" ;;
+    catching) echo "season, then time of day, then where to look, then techniques and gear" ;;
+    handling) echo "spines, teeth, slime; how to hold and release it safely" ;;
+    edibility) echo "how it eats, then any cautions (bones, contaminants, advisories)" ;;
+    size) echo "usual size, then what counts as big, then the record (in words)" ;;
+    conservation) echo "status and threats in a sentence or two (no local rules)" ;;
+    *) echo "" ;;
+    esac
+}
+
+# ---- Commands ----
+
+cmd_template() {
+    [ "$#" -eq 1 ] || usage
+    table=$1
+    case "$table" in
+    fish | rod | lure | bait | family | genus) ;;
+    *) die "unknown table '$table' (fish, rod, lure, bait, family, genus)" ;;
+    esac
+
+    need_yq
+    need_librefish
+    make_work
+
+    # The fish template and the word lists come from a database's schema,
+    # so a fresh one is made (the template can never drift from it)
+    "$LF" -p "$WORK/t.db" init >/dev/null 2>&1 || die "librefish init failed"
+    "$LF" -p "$WORK/t.db" "$table" template >"$WORK/t.json" ||
+        die "librefish $table template failed"
+    "$LF" -p "$WORK/t.db" --json -H fields >"$WORK/f.json" ||
+        die "librefish -H fields failed"
+
+    # One "field<TAB>allowed words" line per word-list field
+    yq -p=json -o=tsv '.field_words | to_entries | .[] |
+        [.key, ([.value[].word] | join(", "))]' "$WORK/f.json" >"$WORK/words.tsv"
+
+    echo "# LibreFish $table entry. Fill in what you know; leave the rest empty."
+    echo "# Units are metric. Text that looks like a number goes in quotes: \"6\"."
+    echo "# Several lines of text (e.g. sources) use a block: 'sources: |-' then"
+    echo "# one indented line each."
+    echo "# Long text: your own words, 2 to 5 sentences. Start with a one-sentence"
+    echo "# summary, then add detail, like an encyclopedia's opening paragraph."
+    echo "# The comment above each text field gives its shape: delete it once the"
+    echo "# field is written (docs/FIELD_STYLE.md in the data repo has more)."
+    yq -p=json -o=yaml '.' "$WORK/t.json" | while IFS= read -r line; do
+        key=${line%%:*}
+        value=${line#*: }
+        [ "$value" = null ] && line="$key:"
+
+        # hook sizes share one word list
+        list=$key
+        case "$key" in hook_size_min | hook_size_max) list=hook_size ;; esac
+        words=$(awk -F '\t' -v k="$list" '$1 == k { print $2 }' "$WORK/words.tsv")
+        note=$(field_note "$key")
+
+        comment=$note
+        if [ -n "$words" ]; then
+            comment="one of: $words${note:+; $note}"
+        fi
+
+        # A text field gets its shape on the line above it (any table's
+        # description included: the generic shape fits every entry)
+        shape=$(text_shape "$key")
+        if [ -n "$shape" ] && [ "$table" != fish ] && [ "$key" = description ]; then
+            shape="what it is (one line), then what it is used for or how it works"
+        fi
+        [ -n "$shape" ] && printf '# %s: %s\n' "$key" "$shape"
+
+        if [ -n "$comment" ]; then
+            printf '%s  # %s\n' "$line" "$comment"
+        else
+            printf '%s\n' "$line"
+        fi
+    done
+}
+
+cmd_to_json() {
+    [ "$#" -eq 1 ] || usage
+    need_yq
+    [ -f "$1" ] || die "no such file: $1"
+    yq -p=yaml -o=json '.' "$1" || die "not valid YAML: $1"
+}
+
+cmd_to_yaml() {
+    [ "$#" -eq 1 ] || usage
+    need_yq
+    [ -f "$1" ] || die "no such file: $1"
+    yq -p=json -o=yaml -P '.' "$1" || die "not valid JSON: $1"
+}
+
+# Refuses YAML features a data file never needs. Anchors and aliases (& and
+# *) let a small file expand into a huge one ("billion laughs"); explicit
+# tags (!!str, !custom) change how a value is read. Both are refused
+# outright, before converting.
+safety_check() {
+    file=$1
+    # An alias (*name) can only refer to an anchor (&name) in the same file
+    # (otherwise the YAML does not parse), so finding anchors is enough
+    count=$(yq '[.. | anchor | select(. != "")] | length' "$file" 2>/dev/null) ||
+        {
+            echo "$file: not valid YAML" >&2
+            return 1
+        }
+    if [ "$count" != 0 ]; then
+        echo "$file: anchors or aliases (& or *) are not allowed" >&2
+        return 1
+    fi
+
+    # A tag starts a value: after "key: " or "- ". Quoted text is fine.
+    if grep -nE '(^|:[[:space:]]+|-[[:space:]]+)![^[:space:]]' "$file" |
+        grep -vE ':[[:space:]]*["'"'"']' >"$WORK/tags.txt"; then
+        if [ -s "$WORK/tags.txt" ]; then
+            echo "$file: explicit tags (!!str, !name) are not allowed:" >&2
+            sed 's/^/    line /' "$WORK/tags.txt" >&2
+            return 1
+        fi
+    fi
+    return 0
+}
+
+cmd_check() {
+    [ "$#" -ge 1 ] || usage
+    need_yq
+    need_librefish
+    make_work
+
+    "$LF" -p "$WORK/check.db" init >/dev/null 2>&1 || die "librefish init failed"
+
+    failed=0
+    for file in "$@"; do
+        table=$(table_of "$file")
+        if [ -z "$table" ]; then
+            echo "$file: cannot tell the table from its folder (data/fish/, data/rods/ ...)" >&2
+            failed=$((failed + 1))
+            continue
+        fi
+
+        if ! safety_check "$file"; then
+            failed=$((failed + 1))
+            continue
+        fi
+
+        json="$WORK/$(basename "$file").json"
+        if ! yq -p=yaml -o=json '.' "$file" >"$json" 2>"$WORK/err.txt"; then
+            echo "$file: not valid YAML: $(head -1 "$WORK/err.txt")" >&2
+            failed=$((failed + 1))
+            continue
+        fi
+
+        if "$LF" -p "$WORK/check.db" "$table" import "$json" --check \
+            >"$WORK/out.txt" 2>&1; then
+            echo "ok      $file"
+        else
+            echo "FAILED  $file" >&2
+            sed 's/^/    /' "$WORK/out.txt" >&2
+            failed=$((failed + 1))
+        fi
+    done
+
+    [ "$failed" -eq 0 ] || die "$failed file(s) failed"
+}
+
+cmd_build() {
+    [ "$#" -eq 2 ] || usage
+    data=$1
+    db=$2
+    [ -d "$data" ] || die "no such folder: $data"
+    [ ! -e "$db" ] || die "$db exists already: the build makes a new database"
+    need_yq
+    need_librefish
+    make_work
+
+    "$LF" -p "$db" init >/dev/null || die "librefish init failed"
+
+    # The shared tables first: fish name their family, genus and gear
+    total=0
+    for folder in families genera baits lures rods fish; do
+        [ -d "$data/$folder" ] || continue
+        table=$(table_of "$data/$folder/x")
+        list="$WORK/$folder.list"
+        find "$data/$folder" -type f \( -name '*.yaml' -o -name '*.yml' \) |
+            LC_ALL=C sort >"$list"
+        [ -s "$list" ] || continue
+
+        while IFS= read -r file; do
+            safety_check "$file" || die "build stopped at $file"
+            json="$WORK/entry.json"
+            yq -p=yaml -o=json '.' "$file" >"$json" ||
+                die "build stopped: not valid YAML: $file"
+            "$LF" -p "$db" "$table" import "$json" >"$WORK/out.txt" 2>&1 ||
+                die "build stopped at $file: $(grep -m1 -i error "$WORK/out.txt")"
+            total=$((total + 1))
+        done <"$list"
+        echo "$folder: $(wc -l <"$list" | tr -d ' ') file(s)"
+    done
+
+    echo "built $db from $total file(s)"
+    "$LF" -p "$db" check >/dev/null 2>&1 ||
+        echo "$PROG: note: 'librefish -p $db check' reports problems" >&2
+}
+
+# ---- Main ----
+
+[ "$#" -ge 1 ] || usage
+command=$1
+shift
+case "$command" in
+template) cmd_template "$@" ;;
+to-json) cmd_to_json "$@" ;;
+to-yaml) cmd_to_yaml "$@" ;;
+check) cmd_check "$@" ;;
+build) cmd_build "$@" ;;
+-h | --help | help) show_usage ;;
+*) usage ;;
+esac

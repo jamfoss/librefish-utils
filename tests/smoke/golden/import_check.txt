@@ -1,0 +1,14 @@
+--- exit: 0
+--- stdout
+check only, nothing was written
+  would add  12 baits, 11 lures, 5 rods
+  unchanged  none
+  conflicts  1 rod
+    rod '7 ft medium-heavy baitcasting' (rod 1) differs in: description
+import would ask before overwriting it (or overwrite with --force)
+--- stderr
+--- after: rod list
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+2   cane pole                      none
+--- after exit: 0

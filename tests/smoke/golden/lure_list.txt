@@ -1,0 +1,5 @@
+--- exit: 0
+--- stdout
+Id  Name     Lure type
+1   bighook  jig
+--- stderr

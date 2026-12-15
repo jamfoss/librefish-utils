@@ -1,0 +1,14 @@
+--- exit: 2
+--- stdout
+Usage: librefish check
+
+Check the database for issues and list improvement notes.
+
+    -h, --help    show this help message and exit
+
+Examples:
+  librefish check
+  librefish --json check
+
+--- stderr
+error: ><(((o> unexpected argument provided: now

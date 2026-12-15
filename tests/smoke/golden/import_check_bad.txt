@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'nope' is not a valid diet
+hint: use one of: piscivore, invertivore, insectivore, planktivore, herbivore, detritivore, omnivore ('librefish --help-more diet' shows what each one means)

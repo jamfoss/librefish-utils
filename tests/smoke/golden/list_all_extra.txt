@@ -1,0 +1,14 @@
+--- exit: 2
+--- stdout
+Usage: librefish list [OPTIONS]
+
+List all entries.
+
+    -h, --help    show this help message and exit
+
+Examples:
+  librefish list
+  librefish --json list
+
+--- stderr
+error: ><(((o> unexpected argument provided: rods

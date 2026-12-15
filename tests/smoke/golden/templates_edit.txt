@@ -1,0 +1,4 @@
+--- exit: 0
+--- stdout
+success: ><(((o> generated template: <WORK>/tmp/librefish_edit_<PID>.tmp.json
+--- stderr

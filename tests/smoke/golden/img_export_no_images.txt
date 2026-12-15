@@ -1,0 +1,16 @@
+--- exit: 0
+--- stdout
+{
+	"scientific_name":	"poopius fishus",
+	"common_name":	"poopfish",
+	"description":	"a stinky big fish",
+	"color":	"brown",
+	"catching":	"put poot in the water and youll catch it",
+	"rarity":	8,
+	"family":	"poopius",
+	"genus":	"stinkus",
+	"baits":	["cornmeal"],
+	"lures":	["bighook"]
+}
+--- stderr
+warning: images are not included - importing this file carries no images

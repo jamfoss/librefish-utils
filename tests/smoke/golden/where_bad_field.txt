@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> invalid field name for --where: nope
+hint: a fish field, or lure, bait, rod, family, genus; 'librefish fish template' shows the fields

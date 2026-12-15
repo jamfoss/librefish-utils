@@ -1,0 +1,93 @@
+{
+  "scientific_name": "Pterois volitans",
+  "common_name": "Red Lionfish",
+  "family": "Scorpaenidae",
+  "genus": "Pterois",
+  "description": "A venomous reef fish native to the Indo-Pacific. Released aquarium fish established it in the western Atlantic, Caribbean and Gulf of Mexico, where it is one of the most damaging invasive marine fish.",
+  "identification": "Long, separated, feather-like pectoral fins and tall venomous dorsal spines. Bold red-brown and white vertical bands over the whole body.",
+  "color": "red-brown and white vertical stripes",
+  "other_names": "turkeyfish, firefish, devil firefish",
+  "habitat": "Coral reefs, rocky bottoms, wrecks and mangroves from the shallows down to about 300 m.",
+  "habitat_type": "reef",
+  "water_type": "marine",
+  "migration": "non_migratory",
+  "water_temp_min": 22.0,
+  "water_temp_max": 28.0,
+  "depth_min": 2,
+  "depth_max": 55,
+  "structure": "coral reef, rock ledges, wrecks, mangrove roots",
+  "activity": "crepuscular",
+  "active_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "behavior": "Hovers near ledges in the day and hunts at dawn and dusk, herding small fish into corners with its spread pectoral fins. It does not flee divers.",
+  "speed_min": 0.5,
+  "speed_max": 5.0,
+  "social_structure": "solitary",
+  "hunting_strategy": "stalking",
+  "feeding": "Small reef fish, shrimp and crabs, swallowed whole.",
+  "feeding_zone": "demersal",
+  "diet": "piscivore",
+  "catching": "Rarely takes a hook. Almost all lionfish are taken by divers with pole spears; many regions run removal tournaments.",
+  "catchability": 3,
+  "fight": 2,
+  "caught_from_land": 0,
+  "catching_techniques": "spearfishing, hand netting",
+  "other_gear": "pole spear, puncture-resistant gloves, containment tube",
+  "handling": "Never touch the dorsal, pelvic or anal spines. Cut the spines off with shears before cleaning. A sting is very painful; soak it in water as hot as can be tolerated and get medical help.",
+  "danger": "venomous",
+  "edibility": "The meat is not venomous: firm, white and mild. Remove the spines carefully before filleting.",
+  "edibility_status": "edible",
+  "size": "Most fish are 20-35 cm. Invasive Atlantic fish grow larger than those in the native range.",
+  "common_weight_min": 0.3,
+  "common_weight_max": 1.0,
+  "record_weight": 1.4,
+  "common_length_min": 20.0,
+  "common_length_max": 35.0,
+  "record_length": 47.0,
+  "lifespan": 10,
+  "conservation": "Least Concern in its native range. Invasive in the western Atlantic, where removal is encouraged and there is usually no bag limit.",
+  "population_level": "LC",
+  "rarity": 4,
+  "sources": "FishBase species summary (Pterois volitans); NOAA invasive lionfish pages; USGS Nonindigenous Aquatic Species fact sheet",
+  "lures": [
+    "small jig"
+  ],
+  "baits": [
+    "cut squid"
+  ],
+  "geo": [
+    {
+      "latitude": 24.66,
+      "longitude": -81.5,
+      "radius_meters": 60000,
+      "label": "Florida Keys",
+      "country": "US"
+    },
+    {
+      "latitude": 16.32,
+      "longitude": -86.53,
+      "radius_meters": 30000,
+      "label": "Roatan",
+      "country": "HN"
+    },
+    {
+      "latitude": 27.25,
+      "longitude": 33.83,
+      "radius_meters": 40000,
+      "label": "Hurghada, Red Sea (native range)",
+      "country": "EG"
+    }
+  ]
+}

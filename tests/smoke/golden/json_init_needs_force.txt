@@ -1,0 +1,10 @@
+--- exit: 2
+--- stdout
+{
+	"error":	{
+		"code":	"usage",
+		"exit_code":	2,
+		"message":	"this operation requires confirmation, which JSON mode will not ask for"
+	}
+}
+--- stderr

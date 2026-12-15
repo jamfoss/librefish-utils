@@ -1,0 +1,89 @@
+{
+  "scientific_name": "Pomatomus saltatrix",
+  "common_name": "Bluefish",
+  "family": "Pomatomidae",
+  "genus": "Pomatomus",
+  "description": "A fast, schooling predator of temperate and subtropical coastal waters worldwide except the eastern Pacific. Famous for feeding frenzies in which schools tear through bait fish near the surface.",
+  "identification": "Large mouth with a projecting lower jaw and a row of sharp, triangular teeth. Forked tail; dark blotch at the base of the pectoral fin.",
+  "color": "blue-green back fading to silver sides and a white belly",
+  "other_names": "chopper, snapper, tailor, elf",
+  "habitat": "Open coastal waters, bays and estuaries. Schools follow bait fish along beaches, inlets and tide rips, and move north in spring and south in fall.",
+  "habitat_type": "open_ocean",
+  "water_type": "marine",
+  "migration": "oceanodromous",
+  "water_temp_min": 18.0,
+  "water_temp_max": 24.0,
+  "depth_min": 0,
+  "depth_max": 200,
+  "structure": "tide rips, inlets, jetties, bait schools",
+  "activity": "diurnal",
+  "active_months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "behavior": "Travels in schools of similar-sized fish and attacks bait schools in bursts, often killing more than it eats. Large fish are called choppers; young of the year are called snappers.",
+  "speed_min": 5.0,
+  "speed_max": 40.0,
+  "social_structure": "schooling",
+  "hunting_strategy": "pursuit",
+  "feeding": "Menhaden, mullet, sand eels, squid and almost any other small fish it can catch.",
+  "feeding_zone": "pelagic",
+  "diet": "piscivore",
+  "catching": "Look for birds diving on bait. Cast metal or poppers into the school, or troll plugs along rips. A short wire or heavy leader prevents bite-offs.",
+  "catchability": 7,
+  "fight": 8,
+  "caught_from_land": 1,
+  "catching_techniques": "surf casting, trolling, chunking, jigging",
+  "rods": [
+    "8 ft medium-heavy spinning, wire leader"
+  ],
+  "handling": "Keep fingers away from the mouth; use pliers or a lip grip to remove hooks. Bites cause deep cuts.",
+  "danger": "injury",
+  "edibility": "Oily, rich, strong-flavored meat. Best eaten fresh: bleed and ice the fish right away and cut out the dark strip along the side.",
+  "edibility_status": "edible",
+  "size": "Snappers are 15-25 cm; most adults are 2-5 kg. Fish over 7 kg are uncommon.",
+  "common_weight_min": 1.0,
+  "common_weight_max": 5.0,
+  "record_weight": 14.4,
+  "common_length_min": 30.0,
+  "common_length_max": 60.0,
+  "record_length": 130.0,
+  "lifespan": 9,
+  "conservation": "Listed as Vulnerable by the IUCN (2015) because of declines in several stocks. Managed with bag and size limits along the U.S. Atlantic coast.",
+  "population_level": "VU",
+  "rarity": 3,
+  "sources": "FishBase species summary (Pomatomus saltatrix); IUCN Red List assessment 2015; IGFA all-tackle record (14.4 kg, 1972)",
+  "baits": [
+    "bunker",
+    "mullet",
+    "squid",
+    "sand eel"
+  ],
+  "lures": [
+    "metal spoon",
+    "popper",
+    "diamond jig",
+    "swimming plug"
+  ],
+  "geo": [
+    {
+      "latitude": 35.22,
+      "longitude": -75.53,
+      "radius_meters": 30000,
+      "label": "Cape Hatteras, North Carolina",
+      "country": "US"
+    },
+    {
+      "latitude": 41.07,
+      "longitude": -71.86,
+      "radius_meters": 20000,
+      "label": "Montauk Point, New York",
+      "country": "US"
+    }
+  ]
+}

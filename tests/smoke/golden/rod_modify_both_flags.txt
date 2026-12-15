@@ -1,0 +1,5 @@
+--- exit: 2
+--- stdout
+--- stderr
+error: ><(((o> invalid flag combination specified
+hint: option flag --editor cannot be combined with --from

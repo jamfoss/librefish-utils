@@ -1,0 +1,11 @@
+--- exit: 0
+--- stdout
+success: ><(((o> updated fish entry 1 from file: <WORK>/in/geo_add.json
+--- stderr
+--- after: fish view 1
+Plain Fish  (Plainus minimus)
+  Edibility status  edible
+  Geo               2
+    41.3, -72.1  within 5000 m  Long Island Sound (US)
+    40, -74  within 100 m
+--- after exit: 0

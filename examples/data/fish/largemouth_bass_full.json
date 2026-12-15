@@ -1,0 +1,92 @@
+{
+  "scientific_name": "Micropterus salmoides",
+  "common_name": "Largemouth Bass",
+  "family": "Centrarchidae",
+  "genus": "Micropterus",
+  "description": "The largest of the black basses and the most popular freshwater game fish in North America. Native to the eastern and central United States and southern Ontario, it has been stocked in lakes and reservoirs across the world.",
+  "identification": "Upper jaw extends past the rear edge of the eye when the mouth is closed. A dark, blotchy stripe runs along the side, and a deep notch almost separates the spiny and soft parts of the dorsal fin.",
+  "color": "olive to greenish-gray back, lighter green sides with a dark horizontal band, white belly",
+  "other_names": "bucketmouth, green bass, black bass, linesider",
+  "habitat": "Warm, clear to slightly murky lakes, ponds, reservoirs and slow rivers with plenty of weeds or cover. Spends summer days near deeper cover and moves shallow to feed in the morning and evening.",
+  "habitat_type": "lake",
+  "water_type": "freshwater",
+  "migration": "non_migratory",
+  "water_temp_min": 20.0,
+  "water_temp_max": 29.0,
+  "depth_min": 0,
+  "depth_max": 6,
+  "structure": "weeds, lily pads, docks, fallen trees, rock piles",
+  "activity": "crepuscular",
+  "active_months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "behavior": "An ambush predator that waits beside cover and strikes at passing prey. Males build and guard nests in spring and will attack anything that comes near them.",
+  "speed_min": 1.5,
+  "speed_max": 19.0,
+  "social_structure": "solitary",
+  "hunting_strategy": "ambush",
+  "feeding": "Young bass eat insects and small crustaceans; adults eat fish, crayfish, frogs and the occasional small bird or rodent that lands on the water.",
+  "feeding_zone": "benthopelagic",
+  "diet": "piscivore",
+  "catching": "Fish slowly around cover. Topwater lures work best at dawn and dusk in summer; soft plastics and jigs dragged along the bottom work through the middle of the day and in colder water.",
+  "catchability": 6,
+  "fight": 7,
+  "caught_from_land": 1,
+  "catching_techniques": "casting, flipping, pitching, topwater, drop shot",
+  "rods": [
+    "7 ft medium-heavy baitcasting",
+    "7 ft medium spinning"
+  ],
+  "handling": "Lip-grip small fish with a wet hand. Hold large fish horizontally and support the belly, since hanging a heavy bass by the jaw can injure it.",
+  "danger": "harmless",
+  "edibility": "White, mild, flaky fillets. Smaller fish taste best; large fish from warm, weedy water can taste muddy. Check local advisories for mercury.",
+  "edibility_status": "edible",
+  "size": "Most fish caught are 30-45 cm long. Fish over 4.5 kg (10 lb) are trophies anywhere outside Florida, Texas and California.",
+  "common_weight_min": 0.5,
+  "common_weight_max": 2.5,
+  "record_weight": 10.12,
+  "common_length_min": 25.0,
+  "common_length_max": 50.0,
+  "record_length": 97.0,
+  "lifespan": 16,
+  "conservation": "Common and widely stocked. Where it has been introduced outside its native range it is often invasive and has hurt native fish populations.",
+  "population_level": "LC",
+  "rarity": 2,
+  "sources": "FishBase species summary (Micropterus salmoides); IGFA all-tackle record (10.12 kg, 1932 and 2009); state fish and wildlife agency species pages",
+  "baits": [
+    "nightcrawler",
+    "live shiner",
+    "crayfish"
+  ],
+  "lures": [
+    "plastic worm",
+    "spinnerbait",
+    "jig",
+    "topwater frog",
+    "crankbait"
+  ],
+  "geo": [
+    {
+      "latitude": 26.95,
+      "longitude": -80.83,
+      "radius_meters": 40000,
+      "label": "Lake Okeechobee, Florida",
+      "country": "US"
+    },
+    {
+      "latitude": 31.35,
+      "longitude": -93.72,
+      "radius_meters": 50000,
+      "label": "Toledo Bend Reservoir, Texas/Louisiana",
+      "country": "US"
+    }
+  ]
+}

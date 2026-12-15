@@ -1,0 +1,25 @@
+--- exit: 0
+--- stdout
+cane pole  (rod 2)
+  Reel type            none
+  Technique            null
+  Rod length min       null
+  Rod length max       null
+  Lure weight min      null
+  Lure weight max      null
+  Line type            monofilament
+  Line test min        null
+  Line test max        null
+  Fly line weight min  null
+  Fly line weight max  null
+  Leader type          null
+  Leader test          null
+  Hook type            null
+  Hook size min        null
+  Hook size max        null
+  Description          null
+  Thumbnail            null
+  Primary photo        null
+  Photos               null
+  Fish                 
+--- stderr

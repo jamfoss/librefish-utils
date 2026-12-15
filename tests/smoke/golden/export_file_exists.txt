@@ -1,0 +1,7 @@
+--- exit: 1
+--- stdout
+--- stderr
+warning: '<WORK>/in/exists.json' exists already; replace it? [y/N]: 
+warning: ><(((o> operation aborted.
+--- file: <WORK>/in/exists.json
+old

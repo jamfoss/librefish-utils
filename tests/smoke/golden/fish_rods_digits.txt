@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> a name in 'rods' cannot be only digits: 12
+hint: target(s) that are all digits are read as an id

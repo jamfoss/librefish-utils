@@ -1,0 +1,37 @@
+--- exit: 0
+--- stdout
+Usage: librefish [OPTIONS] <command> [<subcommand> | [OPTIONS]]
+Administer a LibreFish database from the CLI.
+
+    -h, --help                show this help message and exit
+    -p, --path=<str>          path to the local database file
+    -c, --color               enable colorized output
+    -n, --no-color            disable colorized output
+    -N, --include-null        include null fields in output
+    -D, --debug               enable debugging mode
+    -j, --json                format data output as JSON
+    -u, --units=<str>         display mode for units of measurement
+    -H, --help-more=<str>     show more contextual help topics from: all, tables, fields, <keyword>
+    -F, --force               ignore warnings and force operations, never prompt
+    -v, --version             output version information and exit
+
+Commands:
+    init       Create a new database or replace an existing one
+    list       List all entries
+    search     Find all entries matching a keyword or pattern
+    import     Import database entries as JSON bundles or a full database export
+    export     Export all database entries as a single JSON bundle
+    meta       Show facts about the database and the program
+    check      Check the database for issues and list improvement notes
+    fish       Fish species
+    rod        Rod setups
+    lure       Lures
+    bait       Baits
+    family     Families
+    genus      Genera
+
+LibreFish database download: https://librefish.org/downloads/fish.db
+Report any bugs to https://github.com/jamfoss/librefish-utils
+Full documentation https://github.com/jamfoss/librefish-utils/tree/main/docs
+or available locally via: 'man librefish'
+--- stderr

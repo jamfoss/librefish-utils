@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'plug' is not a valid lure_type
+hint: use one of: crankbait, jerkbait, spinnerbait, buzzbait, spinner, spoon, jig, soft_plastic, swimbait, topwater, blade_bait, fly, other ('librefish --help-more lure_type' shows what each one means)

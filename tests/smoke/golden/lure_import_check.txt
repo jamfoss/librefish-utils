@@ -1,0 +1,7 @@
+--- exit: 0
+--- stdout
+check only, nothing was written
+  would add  2 lures
+  unchanged  none
+  conflicts  none
+--- stderr

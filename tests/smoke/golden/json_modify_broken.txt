@@ -1,0 +1,10 @@
+--- exit: 4
+--- stdout
+{
+	"error":	{
+		"code":	"invalid_value",
+		"exit_code":	4,
+		"message":	"not a valid JSON object: <WORK>/tmp/librefish_edit_<PID>.tmp.json"
+	}
+}
+--- stderr

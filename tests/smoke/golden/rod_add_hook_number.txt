@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> field 'hook_size_min' expects text
+hint: hook sizes are text, such as "6" or "2/0"

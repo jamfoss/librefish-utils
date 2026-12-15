@@ -1,0 +1,211 @@
+--- exit: 0
+--- stdout
+Tables:
+  baits
+  db_info
+  families
+  fish
+  fish_baits
+  fish_lures
+  fish_rods
+  fish_similar
+  genera
+  geo_areas
+  images
+  lures
+  rods
+
+Fields:
+  id                   INTEGER
+  scientific_name      TEXT
+  common_name          TEXT
+  description          TEXT
+  identification       TEXT
+  family_id            INTEGER
+  genus_id             INTEGER
+  color                TEXT
+  other_names          TEXT
+  habitat              TEXT
+  habitat_type         TEXT
+  water_type           TEXT
+  migration            TEXT
+  water_temp_min       REAL
+  water_temp_max       REAL
+  depth_min            REAL
+  depth_max            REAL
+  structure            TEXT
+  activity             TEXT
+  active_months        INTEGER
+  behavior             TEXT
+  speed_min            REAL
+  speed_max            REAL
+  social_structure     TEXT
+  hunting_strategy     TEXT
+  feeding              TEXT
+  feeding_zone         TEXT
+  diet                 TEXT
+  catching             TEXT
+  catchability         INTEGER
+  fight                INTEGER
+  caught_from_land     INTEGER
+  catching_techniques  TEXT
+  other_gear           TEXT
+  handling             TEXT
+  danger               TEXT
+  edibility            TEXT
+  edibility_status     TEXT
+  size                 TEXT
+  common_weight_min    REAL
+  common_weight_max    REAL
+  record_weight        REAL
+  common_length_min    REAL
+  common_length_max    REAL
+  record_length        REAL
+  lifespan             INTEGER
+  conservation         TEXT
+  population_level     TEXT
+  rarity               INTEGER
+  sources              TEXT
+  date_added           TEXT
+  date_updated         TEXT
+
+habitat_type
+  reef         coral or rocky reefs
+  kelp_forest  underwater forests of large brown seaweed
+  riverine     rivers and streams
+  estuary      where a river meets the sea
+  open_ocean   open water far from the coast
+  lake         lakes and reservoirs
+  pond         small, shallow still water
+  wetland      marshes, swamps and bogs
+  mangrove     coastal forests of salt-tolerant trees standing in the water
+
+water_type
+  marine      salt water: seas and oceans
+  freshwater  rivers, streams, lakes and ponds
+  brackish    a mix of salt and fresh water, such as an estuary
+
+migration
+  anadromous     lives in the sea, swims up rivers to spawn (salmon, striped bass)
+  catadromous    lives in fresh water, swims to the sea to spawn (American eel)
+  amphidromous   moves between fresh and salt water, but not to spawn
+  potamodromous  migrates within fresh water only
+  oceanodromous  migrates within the sea only (tuna, bluefish)
+  non_migratory  stays in one area all its life
+
+activity
+  diurnal      active by day
+  nocturnal    active by night
+  crepuscular  active at dawn and dusk
+  cathemeral   active at any time, no clear pattern
+  matutinal    active at dawn only
+  vespertine   active at dusk only
+
+social_structure
+  solitary       lives alone
+  shoaling       stays in loose groups
+  schooling      swims in tight groups that move together
+  family_groups  lives in pairs or small family groups
+
+hunting_strategy
+  ambush          waits hidden, then strikes prey that comes close
+  pursuit         chases prey down in open water
+  stalking        follows prey slowly before striking
+  grazing         picks at plants, algae or small animals on surfaces
+  filter_feeding  strains plankton out of the water
+  foraging        searches the bottom for food by smell and taste
+
+feeding_zone
+  benthic        on the bottom itself
+  demersal       near the bottom
+  benthopelagic  near the bottom and in mid-water
+  pelagic        in open water, well off the bottom
+  surface        at the surface
+
+diet
+  piscivore    eats mostly other fish
+  invertivore  eats invertebrates: crayfish, crabs, shrimp, worms
+  insectivore  eats mostly insects
+  planktivore  eats plankton
+  herbivore    eats plants and algae
+  detritivore  eats dead plant and animal matter
+  omnivore     eats both plants and animals
+
+danger
+  harmless  no danger when handled normally
+  injury    can cut or stab with teeth, spines or gill covers
+  venomous  has venomous spines or a venomous bite
+  electric  can give an electric shock
+
+edibility_status
+  edible               good to eat
+  edible_with_caution  safe with care: eating limits, careful cleaning
+  not_recommended      edible but poor tasting or often unsafe
+  inedible             not to be eaten
+
+population_level
+  LC  Least Concern (IUCN Red List)
+  NT  Near Threatened
+  VU  Vulnerable
+  EN  Endangered
+  CR  Critically Endangered
+  EW  Extinct in the Wild
+  EX  Extinct
+  DD  Data Deficient: not enough data to judge
+  NE  Not Evaluated
+
+bait_type
+  live      alive on the hook: minnows, worms, crickets
+  dead      whole and dead: shiners, shrimp
+  cut       pieces of fish or squid
+  prepared  made or mixed: dough bait, cheese, scented pellets
+  plant     corn, bread, fruit
+
+lure_type
+  crankbait     hard body with a lip that makes it dive when reeled
+  jerkbait      long hard minnow shape worked with sharp twitches
+  spinnerbait   bent wire with spinning blades above a skirted hook
+  buzzbait      like a spinnerbait, with a propeller that churns the surface
+  spinner       a blade spinning around a straight wire
+  spoon         curved metal that wobbles
+  jig           a weighted head on a hook, often with a skirt or trailer
+  soft_plastic  soft worms, grubs and creatures, rigged many ways
+  swimbait      a realistic fish-shaped body that swims
+  topwater      floats and is worked on the surface: poppers, walkers
+  blade_bait    a thin metal blade that vibrates
+  fly           feathers and fur tied on a hook, cast with a fly rod
+  other         anything else
+
+reel_type
+  spinning      open reel under the rod; easy to learn, good with light lures
+  baitcasting   spool on top of the rod; accurate, for heavier lures and line
+  spincast      closed push-button reel; the simplest to use
+  conventional  strong spool on top of the rod, for trolling and big fish
+  fly           holds fly line, whose weight carries the cast
+  none          a fixed line with no reel: cane pole, tenkara
+
+line_type
+  monofilament  one strand of nylon; stretches, cheap, easy to knot
+  fluorocarbon  nearly invisible underwater, sinks, resists scrapes
+  braid         woven fibers; no stretch, very thin for its strength
+  fly_line      thick coated line whose weight casts the fly
+
+leader_type
+  monofilament  absorbs shocks, cheap
+  fluorocarbon  hard to see, resists scrapes from rocks and teeth
+  wire          steel or titanium; sharp teeth cannot cut it
+
+hook_type
+  j         the classic J shape
+  circle    point turned in; hooks the corner of the mouth, good for release
+  octopus   short shank, eye bent back; for live bait
+  treble    three points on one shank; used on lures
+  aberdeen  long thin wire; for light bait, bends free from snags
+  worm      offset shank for rigging soft plastics weedless
+  jig       bent 90 degrees at the eye, molded into jig heads
+  other     anything else
+
+hook_size
+  32, 30, 28, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 1, 1/0, 2/0, 3/0, 4/0, 5/0, 6/0, 7/0, 8/0, 9/0, 10/0, 11/0, 12/0, 13/0, 14/0, 15/0, 16/0, 17/0, 18/0, 19/0, 20/0
+
+--- stderr

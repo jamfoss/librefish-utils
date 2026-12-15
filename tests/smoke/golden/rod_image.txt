@@ -1,0 +1,13 @@
+--- exit: 0
+--- stdout
+success: ><(((o> updated rod: 2
+--- stderr
+--- after: rod view 2
+cane pole  (rod 2)
+  Reel type  none
+  Line type  monofilament
+  Thumbnail  fish.webp (image/webp)
+  Photos     2
+    fish.png (image/png)
+    fish.jpg (image/jpeg)  on the bank
+--- after exit: 0

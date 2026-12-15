@@ -1,0 +1,24 @@
+--- exit: 0
+--- stdout
+{
+	"migration":	[{
+			"word":	"anadromous",
+			"meaning":	"lives in the sea, swims up rivers to spawn (salmon, striped bass)"
+		}, {
+			"word":	"catadromous",
+			"meaning":	"lives in fresh water, swims to the sea to spawn (American eel)"
+		}, {
+			"word":	"amphidromous",
+			"meaning":	"moves between fresh and salt water, but not to spawn"
+		}, {
+			"word":	"potamodromous",
+			"meaning":	"migrates within fresh water only"
+		}, {
+			"word":	"oceanodromous",
+			"meaning":	"migrates within the sea only (tuna, bluefish)"
+		}, {
+			"word":	"non_migratory",
+			"meaning":	"stays in one area all its life"
+		}]
+}
+--- stderr

@@ -1,0 +1,11 @@
+--- exit: 5
+--- stdout
+--- stderr
+warning: 2 entries already exist with different data:
+  rod '7 ft medium-heavy baitcasting' (rod 1) differs in: description
+  rod '7 ft medium-heavy baitcasting' (rod 1) differs in: description
+warning: overwriting is not a merge - each one becomes exactly what the file holds, and any fields the file leaves out are cleared
+warning: overwrite them? [y/N]: 
+warning: ><(((o> operation aborted.
+error: ><(((o> nothing was written: 2 entries already exist with different data
+hint: --force overwrites them without asking

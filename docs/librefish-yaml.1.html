@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>librefish-yaml.1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LIBREFISH-YAML</h1>
+<p class="date">December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#name" id="toc-name">NAME</a></li>
+<li><a href="#synopsis" id="toc-synopsis">SYNOPSIS</a></li>
+<li><a href="#description" id="toc-description">DESCRIPTION</a></li>
+<li><a href="#commands" id="toc-commands">COMMANDS</a></li>
+<li><a href="#options" id="toc-options">OPTIONS</a></li>
+<li><a href="#examples" id="toc-examples">EXAMPLES</a>
+<ul>
+<li><a href="#one-liners" id="toc-one-liners">One-liners</a></li>
+</ul></li>
+<li><a href="#exit-status" id="toc-exit-status">EXIT STATUS</a></li>
+<li><a href="#files" id="toc-files">FILES</a></li>
+<li><a href="#environment" id="toc-environment">ENVIRONMENT</a></li>
+<li><a href="#notes" id="toc-notes">NOTES</a></li>
+<li><a href="#author" id="toc-author">AUTHOR</a></li>
+<li><a href="#bugs" id="toc-bugs">BUGS</a></li>
+<li><a href="#copyright" id="toc-copyright">COPYRIGHT</a></li>
+<li><a href="#see-also" id="toc-see-also">SEE ALSO</a></li>
+</ul>
+</nav>
+<!--
+Man page source. 'make docs' builds docs/librefish-yaml.1 and its HTML from this file:
+edit this one, never those two.
+-->
+<h1 id="name">NAME</h1>
+<p>librefish-yaml - helper utility for the 'librefish' command used to
+convert between YAML and JSON on the command line</p>
+<h1 id="synopsis">SYNOPSIS</h1>
+<p><strong>librefish-yaml</strong> <strong>template</strong>
+<em>TABLE</em></p>
+<p><strong>librefish-yaml</strong> <strong>to-json</strong>
+<em>FILE.yaml</em></p>
+<p><strong>librefish-yaml</strong> <strong>to-yaml</strong>
+<em>FILE.json</em></p>
+<p><strong>librefish-yaml</strong> <strong>check</strong>
+<em>FILE.yaml</em>...</p>
+<p><strong>librefish-yaml</strong> <strong>build</strong>
+<em>DATA_DIR</em> <em>DATABASE</em></p>
+<p><strong>librefish-yaml</strong> <strong>--help</strong></p>
+<h1 id="description">DESCRIPTION</h1>
+<p>The LibreFish data repository keeps every entry in a YAML file of its
+own, which is easy to read and review. <strong>librefish</strong>(1)
+reads and writes JSON only. <strong>librefish-yaml</strong> converts
+between the two, checks data files with the same rules as a real import,
+and builds a database from a folder of them.</p>
+<p>Values stay as they are written: <strong>NO</strong>,
+<strong>yes</strong> and <strong>1:30</strong> are text, not a boolean
+or a time (per rules of YAML 1.2). Text that looks like a number needs
+quotes, such as <strong>"6"</strong>.</p>
+<h1 id="commands">COMMANDS</h1>
+<dl>
+<dt><strong>template</strong> <em>TABLE</em></dt>
+<dd>
+Print an empty entry as YAML, with a comment on the fields that need
+one: the unit, the words it accepts, or what to write. <em>TABLE</em> is
+<strong>fish</strong>, <strong>rod</strong>, <strong>lure</strong>,
+<strong>bait</strong>, <strong>family</strong> or
+<strong>genus</strong>.
+</dd>
+<dt><strong>to-json</strong> <em>FILE.yaml</em></dt>
+<dd>
+Print a YAML file as JSON. This only converts: use
+<strong>check</strong> to find mistakes in the data.
+</dd>
+<dt><strong>to-yaml</strong> <em>FILE.json</em></dt>
+<dd>
+Print a JSON file as YAML.
+</dd>
+<dt><strong>check</strong> <em>FILE.yaml</em>...</dt>
+<dd>
+Check data files, and print <strong>ok</strong> or
+<strong>FAILED</strong> with the reason for each one. A file is tried
+with <strong>librefish import --check</strong> on an empty temporary
+database, so no database is needed and none is changed. The table comes
+from the folder the file is in (see <strong>FILES</strong>).
+</dd>
+<dt><strong>build</strong> <em>DATA_DIR</em> <em>DATABASE</em></dt>
+<dd>
+Make a new database from every <strong>.yaml</strong> and
+<strong>.yml</strong> file in a data folder. <em>DATABASE</em> must not
+exist yet. The build stops at the first file that fails, and leaves the
+unfinished database in place: delete it before trying again.
+</dd>
+</dl>
+<p><strong>check</strong> and <strong>build</strong> also refuse
+anchors, aliases (<code>&amp;</code> and <code>*</code>) and explicit
+tags (<code>!!str</code>). Data files never need them, and they can make
+a small file expand into a huge one or change how a value is read.</p>
+<h1 id="options">OPTIONS</h1>
+<dl>
+<dt><strong>-h</strong>, <strong>--help</strong></dt>
+<dd>
+Show a brief usage summary and exit.
+</dd>
+</dl>
+<h1 id="examples">EXAMPLES</h1>
+<p>Start a new fish, fill in the file, then check it:</p>
+<pre><code>$ librefish-yaml template fish &gt; data/fish/centrarchidae/lepomis_auritus.yaml
+$ librefish-yaml check data/fish/centrarchidae/lepomis_auritus.yaml
+ok      data/fish/centrarchidae/lepomis_auritus.yaml</code></pre>
+<p>Add one YAML file to a database:</p>
+<pre><code>$ librefish-yaml to-json bluegill.yaml &gt; bluegill.json
+$ librefish -p fish.db fish import bluegill.json</code></pre>
+<p>Save an entry from a database as YAML:</p>
+<pre><code>$ librefish -p fish.db fish export 3 --no-images &gt; bass.json
+$ librefish-yaml to-yaml bass.json &gt; bass.yaml</code></pre>
+<p>Build a database from the data repository (run it inside that
+repository, so that the paths of the images are found):</p>
+<pre><code>$ librefish-yaml build data ~/fish.db</code></pre>
+<h2 id="one-liners">One-liners</h2>
+<p>Import a YAML file directly:</p>
+<pre><code>$ librefish-yaml to-json bluegill.yaml | librefish fish import -</code></pre>
+<p>Check every file in a data folder:</p>
+<pre><code>$ find data -name &#39;*.yaml&#39; -exec librefish-yaml check {} +</code></pre>
+<p>Convert every JSON file in this folder to YAML:</p>
+<pre><code>$ for f in *.json; do librefish-yaml to-yaml &quot;$f&quot; &gt; &quot;${f%.json}.yaml&quot;; done</code></pre>
+<h1 id="exit-status">EXIT STATUS</h1>
+<dl>
+<dt><strong>0</strong></dt>
+<dd>
+Success. For <strong>check</strong>: every file is good.
+</dd>
+<dt><strong>1</strong></dt>
+<dd>
+A file failed the check, a conversion or build failed, or a needed
+program is missing.
+</dd>
+<dt><strong>2</strong></dt>
+<dd>
+Invalid usage: a missing or unknown command, or the wrong number of
+arguments.
+</dd>
+</dl>
+<h1 id="files">FILES</h1>
+<dl>
+<dt><em>data/fish/</em>, <em>data/rods/</em>, <em>data/lures/</em>,
+<em>data/baits/</em>, <em>data/families/</em>,
+<em>data/genera/</em></dt>
+<dd>
+The folders of a data folder, one for each table. Files can be in
+folders inside these, such as <em>data/fish/centrarchidae/</em>.
+<strong>check</strong> needs a path that includes the table's folder;
+<strong>build</strong> skips folders that are missing.
+</dd>
+</dl>
+<h1 id="environment">ENVIRONMENT</h1>
+<dl>
+<dt><strong>LIBREFISH_BIN</strong></dt>
+<dd>
+The <strong>librefish</strong> program to use. The default is the one in
+the same folder as <strong>librefish-yaml</strong>, then the one in the
+folder above it (a build in the source repository), then the one in
+<strong>PATH</strong>.
+</dd>
+<dt><strong>TMPDIR</strong></dt>
+<dd>
+The folder for temporary files (default <em>/tmp</em>). They are removed
+at the end.
+</dd>
+</dl>
+<h1 id="notes">NOTES</h1>
+<p>Needs the <strong>yq</strong> program, written by Mike Farah, <a
+href="https://github.com/mikefarah/yq"
+class="uri">https://github.com/mikefarah/yq</a>. Some systems have a
+different program with the same name, which does not work here;
+<strong>librefish-yaml</strong> says so when it finds that one.</p>
+<h1 id="author">AUTHOR</h1>
+<p>Jacob A. Marino (JX) - dev@jamfoss.com, <a
+href="https://github.com/openjx"
+class="uri">https://github.com/openjx</a></p>
+<h1 id="bugs">BUGS</h1>
+<p>Please report all bugs, issues and other findings in the 'issues' tab
+of the project repository, hosted on GitHub: <a
+href="https://github.com/jamfoss/librefish-utils"
+class="uri">https://github.com/jamfoss/librefish-utils</a>.</p>
+<h1 id="copyright">COPYRIGHT</h1>
+<p>Copyright 2026 Jacob A. Marino (JX), jamfoss.com. Licensed under the
+Apache License 2.0: see the file 'LICENSE' in the source code
+repository, <a href="https://github.com/jamfoss/librefish-utils"
+class="uri">https://github.com/jamfoss/librefish-utils</a>.</p>
+<h1 id="see-also">SEE ALSO</h1>
+<p><strong>librefish</strong>(1), <strong>librefish-img</strong>(1),
+<strong>yq</strong>(1)</p>
+<p>The data files and their guides: <a
+href="https://github.com/jamfoss/librefish"
+class="uri">https://github.com/jamfoss/librefish</a></p>
+</body>
+</html>

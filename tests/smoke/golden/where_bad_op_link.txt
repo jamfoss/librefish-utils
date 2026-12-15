@@ -1,0 +1,4 @@
+--- exit: 2
+--- stdout
+--- stderr
+error: ><(((o> --where lure>x: a lure is matched by name, with = or !=

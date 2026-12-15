@@ -1,0 +1,13 @@
+--- exit: 0
+--- stdout
+Usage: librefish fish delete <id | scientific_name>
+
+Delete an entry in fish.
+
+    -h, --help    show this help message and exit
+
+Examples:
+  librefish fish delete 3
+  librefish --force fish delete 4
+
+--- stderr

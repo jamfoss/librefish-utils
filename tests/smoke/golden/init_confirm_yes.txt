@@ -1,0 +1,5 @@
+--- exit: 0
+--- stdout
+success: ><(((o> initialized database: <WORK>/run/init_confirm_yes/fish.db
+--- stderr
+warning: A database already exists that contains data. Overwrite it? [y/N]: 

@@ -1,0 +1,6 @@
+--- exit: 0
+--- stdout
+Id  Name
+1   Bass
+2   poopius
+--- stderr

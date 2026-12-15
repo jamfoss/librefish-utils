@@ -1,0 +1,5 @@
+--- exit: 2
+--- stdout
+--- stderr
+error: ><(((o> no database file path specified
+hint: pass one with -p | --path, or set LIBREFISH_DB_PATH

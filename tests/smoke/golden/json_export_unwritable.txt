@@ -1,0 +1,10 @@
+--- exit: 1
+--- stdout
+{
+	"error":	{
+		"code":	"file_not_found",
+		"exit_code":	1,
+		"message":	"cannot write data to /nonexistent/x.json: file or directory does not exist"
+	}
+}
+--- stderr

@@ -1,0 +1,16 @@
+--- exit: 0
+--- stdout
+check only, nothing was written
+  would add  none
+  unchanged  1 fish
+  conflicts  1 fish
+    fish 'poopius fishus' (fish 4) differs in: description, color, catching, rarity, family, genus, baits, lures
+import would ask before overwriting it (or overwrite with --force)
+--- stderr
+--- after: fish list
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+--- after exit: 0

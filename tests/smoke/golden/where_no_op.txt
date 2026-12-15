@@ -1,0 +1,5 @@
+--- exit: 2
+--- stdout
+--- stderr
+error: ><(((o> invalid --where: rarity
+hint: write FIELD=VALUE, or for numbers FIELD>=VALUE (also <, <=, >, !=), e.g. --where diet=piscivore

@@ -1,0 +1,23 @@
+--- exit: 0
+--- stdout
+success: ><(((o> initialized database: <WORK>/run/list_all_empty/fish.db
+--- stderr
+--- after: list
+Fish (0)
+  none
+
+Families (0)
+  none
+
+Genera (0)
+  none
+
+Baits (0)
+  none
+
+Lures (0)
+  none
+
+Rods (0)
+  none
+--- after exit: 0

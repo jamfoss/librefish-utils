@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> not a bundle: <WORK>/in/lure_other.json
+hint: a fish file goes to 'librefish fish import', a rod, lure or bait file to 'librefish <table> import'

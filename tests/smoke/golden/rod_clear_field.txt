@@ -1,0 +1,20 @@
+--- exit: 0
+--- stdout
+success: ><(((o> updated rod: 1
+--- stderr
+--- after: rod view 1
+7 ft medium-heavy baitcasting  (rod 1)
+  Reel type        baitcasting
+  Technique        casting
+  Rod length min   213 cm
+  Rod length max   213 cm
+  Lure weight min  7 g
+  Lure weight max  28 g
+  Line type        fluorocarbon
+  Line test min    5.4 kg
+  Line test max    9 kg
+  Hook size min    2/0
+  Hook size max    5/0
+  Thumbnail        rod.png (image/png)
+  Fish             Micropterus salmoides
+--- after exit: 0

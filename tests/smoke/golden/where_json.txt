@@ -1,0 +1,7 @@
+--- exit: 0
+--- stdout
+[{
+		"id":	4,
+		"common_name":	"poopfish"
+	}]
+--- stderr

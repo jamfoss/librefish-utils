@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+Id  Rarity
+1   
+2   5
+3   3
+4   8
+--- stderr

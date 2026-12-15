@@ -1,0 +1,10 @@
+--- exit: 1
+--- stdout
+{
+	"error":	{
+		"code":	"database",
+		"exit_code":	1,
+		"message":	"database is damaged: 1 problem(s) found"
+	}
+}
+--- stderr

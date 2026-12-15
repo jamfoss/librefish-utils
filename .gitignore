@@ -1,0 +1,11 @@
+.ignore/*
+build/
+*.db
+./librefish
+librefish
+librefish-asan
+librefish-debug
+__pycache__/
+examples/data/images/demo_out/
+.claude/
+CLAUDE.md

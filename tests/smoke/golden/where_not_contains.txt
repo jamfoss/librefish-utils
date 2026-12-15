@@ -1,0 +1,7 @@
+--- exit: 0
+--- stdout
+Id  Structure
+1   
+2   
+4   
+--- stderr

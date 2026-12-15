@@ -1,0 +1,5 @@
+--- exit: 1
+--- stdout
+--- stderr
+error: ><(((o> not a valid LibreFish database: <WORK>/special/v0.db
+hint: create one with 'librefish -p <WORK>/special/v0.db init', or check the path

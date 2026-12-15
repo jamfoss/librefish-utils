@@ -1,0 +1,20 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> photo 1 is listed more than once
+--- after: fish view 4
+poopfish  (poopius fishus)
+  Description    a stinky big fish
+  Color          brown
+  Catching       put poot in the water and youll catch it
+  Rarity         8
+  Family         poopius
+  Genus          stinkus
+  Baits          cornmeal
+  Lures          bighook
+  Thumbnail      fish.png (image/png)
+  Primary photo  fish.jpg (image/jpeg)
+  Photos         2
+    fish.webp (image/webp)
+    fish.png (image/png)  side view
+--- after exit: 0

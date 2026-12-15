@@ -1,0 +1,9 @@
+--- exit: 0
+--- stdout
+--- stderr
+--- file: <WORK>/in/exists4.json
+{
+	"name":	"cane pole",
+	"reel_type":	"none",
+	"line_type":	"monofilament"
+}

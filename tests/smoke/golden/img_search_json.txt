@@ -1,0 +1,10 @@
+--- exit: 0
+--- stdout
+{
+	"results":	[{
+			"id":	4,
+			"thumbnail":	"fish.png"
+		}],
+	"matches_found":	1
+}
+--- stderr

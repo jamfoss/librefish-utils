@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added 1 fish
+--- stderr
+warning: similar species 'Nopeus nopeus' is not in the database; the link was skipped
+--- after: fish view 5
+Smallmouth Bass  (Micropterus dolomieu)
+--- after exit: 0

@@ -1,0 +1,4 @@
+--- exit: 3
+--- stdout
+--- stderr
+error: ><(((o> no fish matching identifier '999'

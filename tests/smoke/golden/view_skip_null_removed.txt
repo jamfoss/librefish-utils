@@ -1,0 +1,15 @@
+--- exit: 1
+--- stdout
+Usage: librefish fish view <id | scientific_name> [OPTIONS]
+
+View an entry in fish.
+
+    -h, --help            show this help message and exit
+    -I, --include-images  include image data, base64 encoded
+
+Examples:
+  librefish fish view 3
+  librefish --json --include-null fish view 52 --include-images
+
+--- stderr
+error: unknown option `--skip-null`

@@ -1,0 +1,15 @@
+--- exit: 2
+--- stdout
+Usage: librefish init
+
+Create a new database or replace an existing one.
+
+    -h, --help    show this help message and exit
+
+Examples:
+  librefish --path ./fish.db init
+  librefish --json -p /mnt/librefish/fish.db init
+
+--- stderr
+error: ><(((o> unexpected argument provided: extra
+hint: use the -p | --path flag to specify a path and name for the new database file

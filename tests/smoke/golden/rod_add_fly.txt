@@ -1,0 +1,14 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added rod 3 '9 ft 5-weight fly rod' from file: <WORK>/in/rod_add_fly.json
+--- stderr
+--- after: --json rod view 3
+{
+	"name":	"9 ft 5-weight fly rod",
+	"reel_type":	"fly",
+	"line_type":	"fly_line",
+	"fly_line_weight_min":	5,
+	"fly_line_weight_max":	5,
+	"id":	3
+}
+--- after exit: 0

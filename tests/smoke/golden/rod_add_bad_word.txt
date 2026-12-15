@@ -1,0 +1,10 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'spinny' is not a valid reel_type
+hint: use one of: spinning, baitcasting, spincast, conventional, fly, none ('librefish --help-more reel_type' shows what each one means)
+--- after: rod list
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+2   cane pole                      none
+--- after exit: 0

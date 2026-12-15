@@ -1,0 +1,31 @@
+--- exit: 0
+--- stdout
+Fish (4)
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+
+Families (2)
+Id  Name
+1   Bass
+2   poopius
+
+Genera (1)
+Id  Name
+1   stinkus
+
+Baits (1)
+Id  Name      Bait type
+1   cornmeal  
+
+Lures (1)
+Id  Name     Lure type
+1   bighook  jig
+
+Rods (2)
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+2   cane pole                      none
+--- stderr

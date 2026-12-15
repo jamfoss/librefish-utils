@@ -1,0 +1,9 @@
+--- exit: 0
+--- stdout
+success: ><(((o> updated bait: 1
+--- stderr
+--- after: bait view cornmeal
+cornmeal  (bait 1)
+  Bait type  prepared
+  Fish       poopius fishus
+--- after exit: 0

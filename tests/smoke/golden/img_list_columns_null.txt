@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+Id  Thumbnail  Primary photo
+3   null       null
+2   null       null
+1   null       null
+4   fish.png   fish.jpg
+--- stderr

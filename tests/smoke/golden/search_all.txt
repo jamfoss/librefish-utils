@@ -1,0 +1,15 @@
+--- exit: 0
+--- stdout
+Fish (1)
+Id  Common name  Scientific name
+4   poopfish     poopius fishus
+
+Lures (1)
+Id  Name     Lure type
+1   bighook  jig
+
+Rods (1)
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+Number of matches found: 3
+--- stderr

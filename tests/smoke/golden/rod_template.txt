@@ -1,0 +1,26 @@
+--- exit: 0
+--- stdout
+{
+	"name":	null,
+	"reel_type":	null,
+	"technique":	null,
+	"rod_length_min":	null,
+	"rod_length_max":	null,
+	"lure_weight_min":	null,
+	"lure_weight_max":	null,
+	"line_type":	null,
+	"line_test_min":	null,
+	"line_test_max":	null,
+	"fly_line_weight_min":	null,
+	"fly_line_weight_max":	null,
+	"leader_type":	null,
+	"leader_test":	null,
+	"hook_type":	null,
+	"hook_size_min":	null,
+	"hook_size_max":	null,
+	"description":	null,
+	"thumbnail":	null,
+	"primary_photo":	null,
+	"photos":	null
+}
+--- stderr

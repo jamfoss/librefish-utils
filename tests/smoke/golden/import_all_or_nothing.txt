@@ -1,0 +1,12 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'nope' is not a valid diet
+hint: use one of: piscivore, invertivore, insectivore, planktivore, herbivore, detritivore, omnivore ('librefish --help-more diet' shows what each one means)
+--- after: fish list
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+--- after exit: 0

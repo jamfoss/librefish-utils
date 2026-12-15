@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+bighook  (lure 1)
+  Lure type   jig
+  Weight min  7 g | 0.247 oz
+  Weight max  14 g | 0.494 oz
+  Fish        poopius fishus
+--- stderr

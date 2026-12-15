@@ -1,0 +1,31 @@
+# sanitty code style: K&R with 4-space indents, 80 columns.
+# Run: clang-format -i src/*.c src/*.h src/commands/*.[ch]
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 80
+UseTab: Never
+
+# K&R braces: functions get the opening brace on its own line; control
+# statements and structs/enums keep it on the same line.
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterControlStatement: Never
+  AfterStruct: false
+  AfterEnum: false
+  AfterUnion: false
+  BeforeElse: false
+
+# Keep short one-liners as-written
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortFunctionsOnASingleLine: None
+AllowShortBlocksOnASingleLine: Never
+
+PointerAlignment: Right
+IndentCaseLabels: false
+AlignTrailingComments: false
+AlignConsecutiveMacros: AcrossComments
+SortIncludes: Never
+IndentPPDirectives: AfterHash
+PPIndentWidth: 2
+AlignEscapedNewlines: Left

@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+Scientific name        Common name
+Plainus minimus        Plain Fish
+Mysterius incompletus  Mystery Fish
+Micropterus salmoides  Largemouth Bass
+poopius fishus         poopfish
+--- stderr

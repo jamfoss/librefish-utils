@@ -1,0 +1,66 @@
+--- exit: 0
+--- stdout
+{
+	"fish":	[{
+			"id":	1,
+			"common_name":	"Plain Fish",
+			"scientific_name":	"Plainus minimus"
+		}, {
+			"id":	2,
+			"common_name":	"Mystery Fish",
+			"scientific_name":	"Mysterius incompletus"
+		}, {
+			"id":	3,
+			"common_name":	"Largemouth Bass",
+			"scientific_name":	"Micropterus salmoides"
+		}, {
+			"id":	4,
+			"common_name":	"poopfish",
+			"scientific_name":	"poopius fishus"
+		}],
+	"families":	[{
+			"id":	1,
+			"name":	"Bass"
+		}, {
+			"id":	2,
+			"name":	"poopius"
+		}],
+	"genera":	[{
+			"id":	1,
+			"name":	"stinkus"
+		}],
+	"baits":	[{
+			"id":	1,
+			"name":	"cornmeal"
+		}],
+	"lures":	[{
+			"id":	1,
+			"name":	"bighook",
+			"lure_type":	"jig",
+			"weight_min":	7,
+			"weight_max":	14
+		}],
+	"rods":	[{
+			"id":	1,
+			"name":	"7 ft medium-heavy baitcasting",
+			"reel_type":	"baitcasting",
+			"technique":	"casting",
+			"rod_length_min":	213,
+			"rod_length_max":	213,
+			"lure_weight_min":	7,
+			"lure_weight_max":	28,
+			"line_type":	"fluorocarbon",
+			"line_test_min":	5.4,
+			"line_test_max":	9,
+			"hook_type":	"worm",
+			"hook_size_min":	"2/0",
+			"hook_size_max":	"5/0",
+			"description":	"Plastic worms and jigs around cover."
+		}, {
+			"id":	2,
+			"name":	"cane pole",
+			"reel_type":	"none",
+			"line_type":	"monofilament"
+		}]
+}
+--- stderr

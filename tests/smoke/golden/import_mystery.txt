@@ -1,0 +1,4 @@
+--- exit: 0
+--- stdout
+success: ><(((o> unchanged fish entry 2 from file: <ROOT>/tests/data/mystery_fish.json
+--- stderr

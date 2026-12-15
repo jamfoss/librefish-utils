@@ -1,0 +1,21 @@
+--- exit: 2
+--- stdout
+Usage: librefish fish modify <id | scientific_name> [OPTIONS]
+
+Modify an entry in fish, either in the editor or from a file.
+
+    -h, --help            show this help message and exit
+    -e, --editor=<str>    text editor program to use
+    -m, --from=<str>      path to a JSON file containing data to load
+    -I, --include-images  include image data, base64 encoded
+
+Examples:
+  librefish fish modify 3
+  librefish fish modify 4 --editor nano
+  librefish fish modify 5 --from fish_updates.json
+  librefish fish modify 6 --from -
+  EDITOR=vim librefish fish modify 7
+
+--- stderr
+error: ><(((o> unexpected argument provided: salmoides
+hint: use quotes for entries and data that contain spaces

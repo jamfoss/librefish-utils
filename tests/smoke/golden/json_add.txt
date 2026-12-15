@@ -1,0 +1,13 @@
+--- exit: 0
+--- stdout
+{
+	"result":	"added",
+	"id":	5
+}
+--- stderr
+--- after: --json fish view 5
+{
+	"scientific_name":	"Testus fishus",
+	"common_name":	"Test Fish"
+}
+--- after exit: 0

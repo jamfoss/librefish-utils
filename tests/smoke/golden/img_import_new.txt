@@ -1,0 +1,15 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added fish entry 5 from file: <WORK>/in/img_import_new.json
+--- stderr
+--- after: --json fish view 5
+{
+	"scientific_name":	"Picus fishus",
+	"common_name":	"Pic",
+	"photos":	[{
+			"id":	6,
+			"filename":	"fish.png",
+			"mime":	"image/png"
+		}]
+}
+--- after exit: 0

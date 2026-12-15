@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> invalid field name for option flag --fields: rod_power
+hint: use 'librefish rod template' to display all available fields

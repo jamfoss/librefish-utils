@@ -1,0 +1,35 @@
+--- exit: 0
+--- stdout
+{
+	"table":	"fish",
+	"summary":	"Fish data with links to all other entities",
+	"commands":	[{
+			"command":	"list",
+			"description":	"List entries in fish and optionally apply filters"
+		}, {
+			"command":	"search",
+			"description":	"Find entries in fish matching a keyword or pattern"
+		}, {
+			"command":	"view",
+			"description":	"View an entry in fish"
+		}, {
+			"command":	"add",
+			"description":	"Add an entry in fish using a text editor with an empty template"
+		}, {
+			"command":	"import",
+			"description":	"Import entry data to fish from JSON files"
+		}, {
+			"command":	"modify",
+			"description":	"Modify an entry in fish, either in the editor or from a file"
+		}, {
+			"command":	"delete",
+			"description":	"Delete an entry in fish"
+		}, {
+			"command":	"export",
+			"description":	"Export an entry from fish in JSON format"
+		}, {
+			"command":	"template",
+			"description":	"Generate a template for editing and importing fish entry data"
+		}]
+}
+--- stderr

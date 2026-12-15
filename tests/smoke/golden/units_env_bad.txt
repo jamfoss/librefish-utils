@@ -1,0 +1,5 @@
+--- exit: 2
+--- stdout
+--- stderr
+error: ><(((o> invalid unit display type specified: bogus
+hint: select a unit type of 'metric', 'imperial', or 'both'

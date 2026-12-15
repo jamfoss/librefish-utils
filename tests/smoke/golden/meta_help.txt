@@ -1,0 +1,13 @@
+--- exit: 0
+--- stdout
+Usage: librefish meta
+
+Show facts about the database and the program.
+
+    -h, --help    show this help message and exit
+
+Examples:
+  librefish meta
+  librefish --json meta
+
+--- stderr

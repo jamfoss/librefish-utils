@@ -1,0 +1,15 @@
+--- exit: 2
+--- stdout
+Usage: librefish lure import <file> [<file> ...] [--check]
+
+Import entry data to lure from JSON files.
+
+    -h, --help    show this help message and exit
+    --check       only show what import would do, dry run
+
+Examples:
+  librefish lure import lure.json
+  librefish lure import a.json b.json --check
+
+--- stderr
+error: ><(((o> no file name provided for import

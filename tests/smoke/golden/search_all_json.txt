@@ -1,0 +1,17 @@
+--- exit: 0
+--- stdout
+{
+	"fish":	[],
+	"families":	[],
+	"genera":	[],
+	"baits":	[],
+	"lures":	[],
+	"rods":	[{
+			"id":	2,
+			"name":	"cane pole",
+			"reel_type":	"none",
+			"line_type":	"monofilament"
+		}],
+	"matches_found":	1
+}
+--- stderr

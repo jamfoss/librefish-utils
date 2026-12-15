@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+{
+	"result":	"added",
+	"type":	"lure",
+	"ids":	[2, 3]
+}
+--- stderr

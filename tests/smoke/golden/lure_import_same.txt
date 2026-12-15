@@ -1,0 +1,4 @@
+--- exit: 0
+--- stdout
+success: ><(((o> unchanged lure 1 'bighook' from file: <WORK>/in/bighook.json
+--- stderr

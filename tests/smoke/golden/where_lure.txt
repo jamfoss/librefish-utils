@@ -1,0 +1,5 @@
+--- exit: 0
+--- stdout
+Id  Common name  Scientific name
+4   poopfish     poopius fishus
+--- stderr

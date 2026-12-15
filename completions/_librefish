@@ -1,0 +1,40 @@
+#compdef librefish
+# zsh completion for librefish. The commands and options come from the bash
+# completion (librefish.bash), so there is only one list to keep current;
+# file and program names are completed by zsh itself.
+#
+# Install: 'make install' puts this file (named _librefish, as zsh needs)
+# and librefish.bash in the zsh site-functions folder. By hand: put both
+# files in a folder that is in $fpath, then run compinit, for example in
+# ~/.zshrc:
+#   fpath=(~/.zsh/completions $fpath)
+#   autoload -Uz compinit && compinit
+
+local _librefish_in_zsh=1 _librefish_kind=words dir
+
+# The first Tab loads the bash script
+if (( ! $+functions[_librefish_complete] )); then
+    autoload -Uz bashcompinit && bashcompinit
+    for dir in $fpath; do
+        if [[ -r $dir/librefish.bash ]]; then
+            source $dir/librefish.bash
+            break
+        fi
+    done
+fi
+(( $+functions[_librefish_complete] )) || return 1
+
+# What bash would hand to the script (its lists count from 0)
+local -a COMP_WORDS COMPREPLY
+local COMP_CWORD=$(( CURRENT - 1 ))
+COMP_WORDS=("${words[@]}")
+() {
+    emulate -L ksh
+    _librefish_complete
+}
+
+case $_librefish_kind in
+files) _files ;;
+commands) _command_names -e ;;
+*) (( $#COMPREPLY )) && compadd -- $COMPREPLY ;;
+esac

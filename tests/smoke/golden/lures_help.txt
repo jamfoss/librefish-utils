@@ -1,0 +1,23 @@
+--- exit: 0
+--- stdout
+Usage: librefish lure <command> [<args> | [OPTIONS]]
+
+Artificial lures, shared by every fish they catch
+
+Commands:
+    list       List entries in lure and optionally apply filters
+    search     Find entries in lure matching a keyword or pattern
+    view       View an entry in lure
+    add        Add an entry in lure using a text editor with an empty template
+    import     Import entry data to lure from JSON files
+    modify     Modify an entry in lure, either in the editor or from a file
+    delete     Delete an entry in lure
+    export     Export an entry from lure in JSON format
+    template   Generate a template for editing and importing lure entry data
+
+Fields:
+    name, lure_type, weight_min, weight_max, running_depth_min, running_depth_max, description, thumbnail, primary_photo, photos
+
+'librefish lure <command> -h' shows the options of one command;
+'librefish --help-more fields' explains words, parameters, and data types.
+--- stderr

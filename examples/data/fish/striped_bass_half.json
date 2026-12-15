@@ -1,0 +1,52 @@
+{
+  "scientific_name": "Morone saxatilis",
+  "common_name": "Striped Bass",
+  "family": "Moronidae",
+  "genus": "Morone",
+  "description": "A long, silvery temperate bass of the Atlantic coast of North America. Wild fish are anadromous: they live in coastal salt water and run up rivers to spawn in fresh water each spring. Landlocked populations are stocked in many large reservoirs.",
+  "identification": "Seven or eight unbroken dark horizontal stripes along a silvery side; two separate dorsal fins.",
+  "color": "olive to dark blue-gray back, silver sides with black stripes, white belly",
+  "other_names": "striper, rockfish, linesider, rock",
+  "habitat": "Inshore coastal waters, bays, estuaries and the lower reaches of large rivers; follows schools of bait fish along beaches, rips and jetties.",
+  "habitat_type": "estuary",
+  "water_type": "brackish",
+  "migration": "anadromous",
+  "water_temp_min": 13.0,
+  "water_temp_max": 22.0,
+  "structure": "rips, jetties, rock piles, bridge pilings, sandbars",
+  "activity": "crepuscular",
+  "active_months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "social_structure": "schooling",
+  "diet": "piscivore",
+  "catching": "Most often caught at night or in low light on moving tides, with live or cut bait, swimming plugs or soft-plastic shads.",
+  "catching_techniques": "surf casting, trolling, live lining, jigging",
+  "caught_from_land": 1,
+  "edibility_status": "edible",
+  "common_weight_min": 2.0,
+  "common_weight_max": 9.0,
+  "record_weight": 37.75,
+  "common_length_min": 45.0,
+  "common_length_max": 90.0,
+  "population_level": "LC",
+  "baits": [
+    "bunker",
+    "sand worm",
+    "eel"
+  ],
+  "lures": [
+    "swimming plug",
+    "bucktail jig"
+  ],
+  "rods": [
+    "9 ft surf conventional"
+  ]
+}

@@ -1,0 +1,17 @@
+--- exit: 2
+--- stdout
+Usage: librefish fish export <id | scientific_name> [OPTIONS]
+
+Export an entry from fish in JSON format.
+
+    -h, --help            show this help message and exit
+    -o, --output=<str>    write data to a file instead of stdout
+    --no-images           exclude images from export
+    -L, --with-links      include links to other table data in a JSON bundle
+
+Examples:
+  librefish fish export 3
+  librefish fish export 3 -o fish_3.json --no-images
+
+--- stderr
+error: ><(((o> no fish id or name provided

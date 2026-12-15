@@ -1,0 +1,11 @@
+--- exit: 0
+--- stdout
+success: ><(((o> overwritten 1 fish
+--- stderr
+--- after: --json fish view 1
+{
+	"scientific_name":	"Plainus minimus",
+	"common_name":	"Plain Fish",
+	"rarity":	9
+}
+--- after exit: 0

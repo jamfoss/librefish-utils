@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> rod 2 has no thumbnail to keep
+hint: give a file path, or the image as base64

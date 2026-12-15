@@ -1,0 +1,10 @@
+--- exit: 1
+--- stdout
+{
+	"error":	{
+		"code":	"file_not_found",
+		"exit_code":	1,
+		"message":	"database file does not exist or cannot be opened for read: <WORK>/none.db"
+	}
+}
+--- stderr

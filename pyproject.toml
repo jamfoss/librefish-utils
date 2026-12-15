@@ -1,0 +1,9 @@
+# Python code style: black, 80 columns (the same width as the C code).
+# Run:    black scripts tests tools
+# Check:  black --check scripts tests tools  &&  flake8 scripts tests tools
+#
+# Only holds settings: there is no Python package in this repository.
+# flake8 cannot read this file, its settings are in .flake8.
+[tool.black]
+line-length = 80
+target-version = ["py38"]

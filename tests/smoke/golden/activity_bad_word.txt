@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'dawn' is not a valid activity
+hint: use one of: diurnal, nocturnal, crepuscular, cathemeral, matutinal, vespertine ('librefish --help-more activity' shows what each one means)

@@ -1,0 +1,9 @@
+--- exit: 0
+--- stdout
+success: ><(((o> overwrote lure 1 'bighook' from file: <WORK>/in/lure_other.json
+--- stderr
+--- after: lure view bighook
+bighook  (lure 1)
+  Lure type  spoon
+  Fish       poopius fishus
+--- after exit: 0

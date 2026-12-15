@@ -1,0 +1,5 @@
+--- exit: 2
+--- stdout
+--- stderr
+error: ><(((o> invalid command for rod: 'frob'
+hint: 'librefish rod -h' lists the commands

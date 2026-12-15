@@ -1,0 +1,12 @@
+--- exit: 0
+--- stdout
+diet
+  piscivore    eats mostly other fish
+  invertivore  eats invertebrates: crayfish, crabs, shrimp, worms
+  insectivore  eats mostly insects
+  planktivore  eats plankton
+  herbivore    eats plants and algae
+  detritivore  eats dead plant and animal matter
+  omnivore     eats both plants and animals
+
+--- stderr

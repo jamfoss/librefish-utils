@@ -1,0 +1,10 @@
+--- exit: 5
+--- stdout
+--- stderr
+warning: 1 entry already exists with different data:
+  lure 'bighook' (lure 1) differs in: lure_type, weight_min, weight_max
+warning: overwriting is not a merge - each one becomes exactly what the file holds, and any fields the file leaves out are cleared
+warning: overwrite them? [y/N]: 
+warning: ><(((o> operation aborted.
+error: ><(((o> nothing was written: 1 entry already exists with different data
+hint: --force overwrites them without asking

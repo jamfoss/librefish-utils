@@ -1,0 +1,19 @@
+--- exit: 0
+--- stdout
+7 ft medium-heavy baitcasting  (rod 1)
+  Reel type        baitcasting
+  Technique        casting
+  Rod length min   213 cm | 83.9 in
+  Rod length max   213 cm | 83.9 in
+  Lure weight min  7 g | 0.247 oz
+  Lure weight max  28 g | 0.988 oz
+  Line type        fluorocarbon
+  Line test min    5.4 kg | 11.9 lb
+  Line test max    9 kg | 19.8 lb
+  Hook type        worm
+  Hook size min    2/0
+  Hook size max    5/0
+  Description      Plastic worms and jigs around cover.
+  Thumbnail        rod.png (image/png)
+  Fish             Micropterus salmoides
+--- stderr

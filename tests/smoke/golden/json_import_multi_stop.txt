@@ -1,0 +1,11 @@
+--- exit: 4
+--- stdout
+{
+	"error":	{
+		"code":	"invalid_value",
+		"exit_code":	4,
+		"message":	"not a valid JSON object or list: <WORK>/in/multi_bad.json",
+		"source":	"<WORK>/in/multi_bad.json"
+	}
+}
+--- stderr

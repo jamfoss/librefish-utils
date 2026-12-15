@@ -1,0 +1,5 @@
+--- exit: 1
+--- stdout
+--- stderr
+error: ><(((o> failed to update fish 3: permission denied
+hint: database file or its directory cannot be written to in read-only state

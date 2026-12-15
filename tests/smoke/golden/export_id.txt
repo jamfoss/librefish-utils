@@ -1,0 +1,38 @@
+--- exit: 0
+--- stdout
+{
+	"scientific_name":	"Micropterus salmoides",
+	"common_name":	"Largemouth Bass",
+	"identification":	"jaw extends past the eye",
+	"color":	"olive green with dark blotches",
+	"other_names":	"bucketmouth, green bass",
+	"habitat":	"Prefers weedy, warm, shallow water",
+	"habitat_type":	"lake",
+	"water_type":	"freshwater",
+	"depth_min":	0,
+	"depth_max":	10,
+	"structure":	"weeds, docks",
+	"activity":	"crepuscular",
+	"active_months":	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+	"speed_min":	2.5,
+	"speed_max":	8,
+	"social_structure":	"solitary",
+	"hunting_strategy":	"ambush",
+	"feeding_zone":	"pelagic",
+	"diet":	"piscivore",
+	"catching":	"Topwater lures at dawn/dusk, soft plastics near structure",
+	"catchability":	6,
+	"fight":	7,
+	"caught_from_land":	1,
+	"danger":	"harmless",
+	"edibility_status":	"edible",
+	"common_weight_min":	1,
+	"common_weight_max":	5,
+	"record_weight":	25.1,
+	"lifespan":	16,
+	"population_level":	"LC",
+	"rarity":	3,
+	"family":	"Bass",
+	"rods":	["7 ft medium-heavy baitcasting"]
+}
+--- stderr

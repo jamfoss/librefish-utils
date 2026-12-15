@@ -1,0 +1,11 @@
+# Python checks: what black (see pyproject.toml) does not fix by itself,
+# such as unused names, and comments or text over 80 columns.
+# Run: flake8 scripts tests tools
+[flake8]
+max-line-length = 80
+exclude = .git, .ignore, build, __pycache__
+# These three disagree with how black formats code:
+#   E203  space before ':' in slices
+#   E701  a class body of "..." on one line
+#   W503  line break before an operator
+extend-ignore = E203, E701, W503

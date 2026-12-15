@@ -1,0 +1,38 @@
+--- exit: 1
+--- stdout
+--- stderr
+error: ><(((o> cannot read thumbnail 'nope.png': file or directory does not exist
+--- after: fish view 3
+Largemouth Bass  (Micropterus salmoides)
+  Identification     jaw extends past the eye
+  Color              olive green with dark blotches
+  Other names        bucketmouth, green bass
+  Habitat            Prefers weedy, warm, shallow water
+  Habitat type       lake
+  Water type         freshwater
+  Depth min          0 m
+  Depth max          10 m
+  Structure          weeds, docks
+  Activity           crepuscular
+  Active months      all year
+  Speed min          2.5 km/h
+  Speed max          8 km/h
+  Social structure   solitary
+  Hunting strategy   ambush
+  Feeding zone       pelagic
+  Diet               piscivore
+  Catching           Topwater lures at dawn/dusk, soft plastics near structure
+  Catchability       6
+  Fight              7
+  Caught from land   yes
+  Danger             harmless
+  Edibility status   edible
+  Common weight min  1 kg
+  Common weight max  5 kg
+  Record weight      25.1 kg
+  Lifespan           16 years
+  Population level   LC
+  Rarity             3
+  Family             Bass
+  Rods               7 ft medium-heavy baitcasting
+--- after exit: 0

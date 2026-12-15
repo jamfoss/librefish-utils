@@ -1,0 +1,5 @@
+--- exit: 1
+--- stdout
+--- stderr
+error: ><(((o> <WORK>/special/v2.db uses table layout (schema) 2, but this librefish uses 1
+hint: update librefish to use this database

@@ -1,0 +1,17 @@
+--- exit: 2
+--- stdout
+Usage: librefish rod add [OPTIONS]
+
+Add an entry in rod using a text editor with an empty template.
+
+    -h, --help            show this help message and exit
+    -e, --editor=<str>    text editor program to use
+
+Examples:
+  librefish rod add
+  librefish rod add --editor nano
+  EDITOR=vim librefish rod add
+
+--- stderr
+error: ><(((o> unexpected arguments provided: 1
+hint: add automatically opens an empty data template file in the default text editor, use 'librefish rod import [FILE]' to add data from a file

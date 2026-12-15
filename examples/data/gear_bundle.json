@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "baits": [
+    {
+      "name": "bunker",
+      "bait_type": "cut",
+      "description": "Menhaden, fished whole or in chunks."
+    },
+    {
+      "name": "crayfish",
+      "bait_type": "live",
+      "description": "A crayfish hooked through the tail."
+    },
+    {
+      "name": "cut squid",
+      "bait_type": "cut",
+      "description": "Strips of squid."
+    },
+    {
+      "name": "eel",
+      "bait_type": "live",
+      "description": "A live eel, a classic for big striped bass."
+    },
+    {
+      "name": "live shiner",
+      "bait_type": "live",
+      "description": "A golden shiner hooked through the lips or back."
+    },
+    {
+      "name": "mealworm",
+      "bait_type": "live",
+      "description": "A beetle larva, good for trout and panfish."
+    },
+    {
+      "name": "mullet",
+      "bait_type": "live",
+      "description": "A finger mullet, live or as cut bait."
+    },
+    {
+      "name": "nightcrawler",
+      "bait_type": "live",
+      "description": "A large earthworm."
+    },
+    {
+      "name": "red worm",
+      "bait_type": "live",
+      "description": "A small red earthworm."
+    },
+    {
+      "name": "sand eel",
+      "bait_type": "live",
+      "description": "A sand lance, drifted or cast."
+    },
+    {
+      "name": "sand worm",
+      "bait_type": "live",
+      "description": "A marine bloodworm or clam worm."
+    },
+    {
+      "name": "squid",
+      "bait_type": "cut",
+      "description": "Squid cut into strips or chunks."
+    }
+  ],
+  "lures": [
+    {
+      "name": "bucktail jig",
+      "lure_type": "jig",
+      "weight_min": 7,
+      "weight_max": 57,
+      "description": "A lead head dressed with deer hair, bounced along the bottom or swum."
+    },
+    {
+      "name": "crankbait",
+      "lure_type": "crankbait",
+      "weight_min": 7,
+      "weight_max": 21,
+      "running_depth_min": 1,
+      "running_depth_max": 3,
+      "description": "Dives to its running depth on the retrieve; the lip sets the depth."
+    },
+    {
+      "name": "diamond jig",
+      "lure_type": "jig",
+      "weight_min": 28,
+      "weight_max": 170,
+      "description": "A heavy chrome jig worked up and down over schools."
+    },
+    {
+      "name": "jig",
+      "lure_type": "jig",
+      "weight_min": 7,
+      "weight_max": 28,
+      "description": "A skirted jig, often with a soft plastic trailer, hopped through cover."
+    },
+    {
+      "name": "metal spoon",
+      "lure_type": "spoon",
+      "weight_min": 14,
+      "weight_max": 57,
+      "description": "Casts far and flashes as it wobbles."
+    },
+    {
+      "name": "plastic worm",
+      "lure_type": "soft_plastic",
+      "description": "Rigged Texas or wacky style and fished slowly."
+    },
+    {
+      "name": "popper",
+      "lure_type": "topwater",
+      "weight_min": 14,
+      "weight_max": 57,
+      "description": "A cupped face that spits water when twitched."
+    },
+    {
+      "name": "small jig",
+      "lure_type": "jig",
+      "weight_min": 1,
+      "weight_max": 7,
+      "description": "A tiny jig head with a soft body."
+    },
+    {
+      "name": "spinnerbait",
+      "lure_type": "spinnerbait",
+      "weight_min": 7,
+      "weight_max": 28,
+      "description": "Blades flash and thump over a skirted hook."
+    },
+    {
+      "name": "swimming plug",
+      "lure_type": "jerkbait",
+      "weight_min": 21,
+      "weight_max": 57,
+      "description": "A long hard minnow swum slowly near the surface."
+    },
+    {
+      "name": "topwater frog",
+      "lure_type": "topwater",
+      "weight_min": 14,
+      "weight_max": 21,
+      "description": "A hollow weedless frog worked over lily pads and mats."
+    }
+  ],
+  "rods": [
+    {
+      "name": "5 ft 6 in ultralight spinning",
+      "reel_type": "spinning",
+      "technique": "casting",
+      "rod_length_min": 168,
+      "rod_length_max": 168,
+      "lure_weight_min": 1,
+      "lure_weight_max": 7,
+      "line_type": "monofilament",
+      "line_test_min": 0.9,
+      "line_test_max": 2.7,
+      "hook_type": "aberdeen",
+      "hook_size_min": "10",
+      "hook_size_max": "6",
+      "description": "Small streams and ponds: trout, panfish, light bait and small spinners."
+    },
+    {
+      "name": "7 ft medium spinning",
+      "reel_type": "spinning",
+      "technique": "casting",
+      "rod_length_min": 213,
+      "rod_length_max": 213,
+      "lure_weight_min": 5,
+      "lure_weight_max": 18,
+      "line_type": "braid",
+      "line_test_min": 4.5,
+      "line_test_max": 6.8,
+      "leader_type": "fluorocarbon",
+      "leader_test": 3.6,
+      "hook_type": "octopus",
+      "hook_size_min": "6",
+      "hook_size_max": "1/0",
+      "description": "An all-round freshwater setup for light lures, drop shot and live bait."
+    },
+    {
+      "name": "7 ft medium-heavy baitcasting",
+      "reel_type": "baitcasting",
+      "technique": "casting",
+      "rod_length_min": 213,
+      "rod_length_max": 213,
+      "lure_weight_min": 7,
+      "lure_weight_max": 28,
+      "line_type": "fluorocarbon",
+      "line_test_min": 5.4,
+      "line_test_max": 9,
+      "hook_type": "worm",
+      "hook_size_min": "2/0",
+      "hook_size_max": "5/0",
+      "description": "Plastic worms, jigs and spinnerbaits around cover."
+    },
+    {
+      "name": "8 ft medium-heavy spinning, wire leader",
+      "reel_type": "spinning",
+      "technique": "surf casting",
+      "rod_length_min": 244,
+      "rod_length_max": 244,
+      "lure_weight_min": 21,
+      "lure_weight_max": 57,
+      "line_type": "braid",
+      "line_test_min": 9,
+      "line_test_max": 13.6,
+      "leader_type": "wire",
+      "leader_test": 22.7,
+      "hook_type": "j",
+      "hook_size_min": "3/0",
+      "hook_size_max": "7/0",
+      "description": "Spoons, poppers and plugs for toothy fish; the wire leader stops bite-offs."
+    },
+    {
+      "name": "9 ft surf conventional",
+      "reel_type": "conventional",
+      "technique": "surf casting",
+      "rod_length_min": 274,
+      "rod_length_max": 274,
+      "lure_weight_min": 57,
+      "lure_weight_max": 170,
+      "line_type": "monofilament",
+      "line_test_min": 9,
+      "line_test_max": 13.6,
+      "leader_type": "fluorocarbon",
+      "leader_test": 18,
+      "hook_type": "circle",
+      "hook_size_min": "5/0",
+      "hook_size_max": "8/0",
+      "description": "Heavy bait and plugs cast from the beach."
+    },
+    {
+      "name": "9 ft 5-weight fly rod",
+      "reel_type": "fly",
+      "technique": "fly fishing",
+      "rod_length_min": 274,
+      "rod_length_max": 274,
+      "line_type": "fly_line",
+      "fly_line_weight_min": 5,
+      "fly_line_weight_max": 5,
+      "leader_type": "monofilament",
+      "leader_test": 2.3,
+      "hook_size_min": "18",
+      "hook_size_max": "10",
+      "description": "Dry flies, nymphs and small streamers for trout."
+    }
+  ]
+}

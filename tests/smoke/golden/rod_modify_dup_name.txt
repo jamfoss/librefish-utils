@@ -1,0 +1,5 @@
+--- exit: 5
+--- stdout
+--- stderr
+error: ><(((o> failed to update rod 1: already exists
+hint: a rod with that name already exists

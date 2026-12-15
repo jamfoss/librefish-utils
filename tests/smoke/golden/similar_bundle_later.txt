@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added 2 fish
+--- stderr
+--- after: fish view 6
+Spotted Bass  (Micropterus punctulatus)
+  Similar species  Micropterus dolomieu
+--- after exit: 0

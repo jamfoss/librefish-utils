@@ -1,0 +1,28 @@
+--- exit: 5
+--- stdout
+--- stderr
+warning: 1 entry already exists with different data:
+  rod '7 ft medium-heavy baitcasting' (rod 1) differs in: description
+warning: overwriting is not a merge - each one becomes exactly what the file holds, and any fields the file leaves out are cleared
+warning: overwrite them? [y/N]: 
+warning: ><(((o> operation aborted.
+error: ><(((o> nothing was written: 1 entry already exists with different data
+hint: --force overwrites them without asking
+--- after: meta
+LibreFish ><(((o>
+  Database file              <WORK>/run/import_gear_bundle/fish.db
+  Database schema version    1
+  Database size              131072
+  Number of database tables  13
+  Number of fish             4
+  Number of fish families    2
+  Number of lures            1
+  Number of baits            1
+  Number of rods             2
+  Sqlite version             3.51.3
+  Binary name                librefish
+  Binary version             0.1.0
+  Author                     Jacob Marino (JX)
+  Website url                https://librefish.org
+  Source code url            https://github.com/jamfoss/librefish-utils
+--- after exit: 0

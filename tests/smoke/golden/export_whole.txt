@@ -1,0 +1,98 @@
+--- exit: 0
+--- stdout
+{
+	"schema_version":	1,
+	"families":	[{
+			"name":	"Bass"
+		}, {
+			"name":	"poopius"
+		}],
+	"genera":	[{
+			"name":	"stinkus"
+		}],
+	"baits":	[{
+			"name":	"cornmeal"
+		}],
+	"lures":	[{
+			"name":	"bighook",
+			"lure_type":	"jig",
+			"weight_min":	7,
+			"weight_max":	14
+		}],
+	"rods":	[{
+			"name":	"7 ft medium-heavy baitcasting",
+			"reel_type":	"baitcasting",
+			"technique":	"casting",
+			"rod_length_min":	213,
+			"rod_length_max":	213,
+			"lure_weight_min":	7,
+			"lure_weight_max":	28,
+			"line_type":	"fluorocarbon",
+			"line_test_min":	5.4,
+			"line_test_max":	9,
+			"hook_type":	"worm",
+			"hook_size_min":	"2/0",
+			"hook_size_max":	"5/0",
+			"description":	"Plastic worms and jigs around cover."
+		}, {
+			"name":	"cane pole",
+			"reel_type":	"none",
+			"line_type":	"monofilament"
+		}],
+	"fish":	[{
+			"scientific_name":	"Micropterus salmoides",
+			"common_name":	"Largemouth Bass",
+			"identification":	"jaw extends past the eye",
+			"color":	"olive green with dark blotches",
+			"other_names":	"bucketmouth, green bass",
+			"habitat":	"Prefers weedy, warm, shallow water",
+			"habitat_type":	"lake",
+			"water_type":	"freshwater",
+			"depth_min":	0,
+			"depth_max":	10,
+			"structure":	"weeds, docks",
+			"activity":	"crepuscular",
+			"active_months":	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+			"speed_min":	2.5,
+			"speed_max":	8,
+			"social_structure":	"solitary",
+			"hunting_strategy":	"ambush",
+			"feeding_zone":	"pelagic",
+			"diet":	"piscivore",
+			"catching":	"Topwater lures at dawn/dusk, soft plastics near structure",
+			"catchability":	6,
+			"fight":	7,
+			"caught_from_land":	1,
+			"danger":	"harmless",
+			"edibility_status":	"edible",
+			"common_weight_min":	1,
+			"common_weight_max":	5,
+			"record_weight":	25.1,
+			"lifespan":	16,
+			"population_level":	"LC",
+			"rarity":	3,
+			"family":	"Bass",
+			"rods":	["7 ft medium-heavy baitcasting"]
+		}, {
+			"scientific_name":	"Mysterius incompletus",
+			"common_name":	"Mystery Fish",
+			"rarity":	5
+		}, {
+			"scientific_name":	"Plainus minimus",
+			"common_name":	"Plain Fish",
+			"edibility_status":	"edible"
+		}, {
+			"scientific_name":	"poopius fishus",
+			"common_name":	"poopfish",
+			"description":	"a stinky big fish",
+			"color":	"brown",
+			"catching":	"put poot in the water and youll catch it",
+			"rarity":	8,
+			"family":	"poopius",
+			"genus":	"stinkus",
+			"baits":	["cornmeal"],
+			"lures":	["bighook"]
+		}]
+}
+--- stderr
+warning: images are not included - importing this file carries no images

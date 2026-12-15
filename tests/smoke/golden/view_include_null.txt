@@ -1,0 +1,58 @@
+--- exit: 0
+--- stdout
+Largemouth Bass  (Micropterus salmoides)
+  Description          null
+  Identification       jaw extends past the eye
+  Color                olive green with dark blotches
+  Other names          bucketmouth, green bass
+  Habitat              Prefers weedy, warm, shallow water
+  Habitat type         lake
+  Water type           freshwater
+  Migration            null
+  Water temp min       null
+  Water temp max       null
+  Depth min            0 m
+  Depth max            10 m
+  Structure            weeds, docks
+  Activity             crepuscular
+  Active months        all year
+  Behavior             null
+  Speed min            2.5 km/h
+  Speed max            8 km/h
+  Social structure     solitary
+  Hunting strategy     ambush
+  Feeding              null
+  Feeding zone         pelagic
+  Diet                 piscivore
+  Catching             Topwater lures at dawn/dusk, soft plastics near structure
+  Catchability         6
+  Fight                7
+  Caught from land     yes
+  Catching techniques  null
+  Other gear           null
+  Handling             null
+  Danger               harmless
+  Edibility            null
+  Edibility status     edible
+  Size                 null
+  Common weight min    1 kg
+  Common weight max    5 kg
+  Record weight        25.1 kg
+  Common length min    null
+  Common length max    null
+  Record length        null
+  Lifespan             16 years
+  Conservation         null
+  Population level     LC
+  Rarity               3
+  Family               Bass
+  Genus                null
+  Baits                null
+  Lures                null
+  Rods                 7 ft medium-heavy baitcasting
+  Similar species      null
+  Geo                  null
+  Thumbnail            null
+  Primary photo        null
+  Photos               null
+--- stderr

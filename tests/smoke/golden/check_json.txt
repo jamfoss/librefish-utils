@@ -1,0 +1,53 @@
+--- exit: 0
+--- stdout
+{
+	"integrity_problems":	[],
+	"broken_links":	[],
+	"unused":	{
+		"families":	[],
+		"genera":	[],
+		"baits":	[],
+		"lures":	[],
+		"rods":	[{
+				"id":	2,
+				"name":	"cane pole"
+			}]
+	},
+	"only_a_name":	{
+		"families":	[{
+				"id":	1,
+				"name":	"Bass"
+			}, {
+				"id":	2,
+				"name":	"poopius"
+			}],
+		"genera":	[{
+				"id":	1,
+				"name":	"stinkus"
+			}],
+		"baits":	[{
+				"id":	1,
+				"name":	"cornmeal"
+			}],
+		"lures":	[],
+		"rods":	[]
+	},
+	"fish_without_family":	[{
+			"id":	2,
+			"scientific_name":	"Mysterius incompletus"
+		}, {
+			"id":	1,
+			"scientific_name":	"Plainus minimus"
+		}],
+	"fish_without_genus":	[{
+			"id":	3,
+			"scientific_name":	"Micropterus salmoides"
+		}, {
+			"id":	2,
+			"scientific_name":	"Mysterius incompletus"
+		}, {
+			"id":	1,
+			"scientific_name":	"Plainus minimus"
+		}]
+}
+--- stderr

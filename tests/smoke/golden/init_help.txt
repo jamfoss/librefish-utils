@@ -1,0 +1,13 @@
+--- exit: 0
+--- stdout
+Usage: librefish init
+
+Create a new database or replace an existing one.
+
+    -h, --help    show this help message and exit
+
+Examples:
+  librefish --path ./fish.db init
+  librefish --json -p /mnt/librefish/fish.db init
+
+--- stderr

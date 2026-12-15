@@ -1,0 +1,6 @@
+--- exit: 0
+--- stdout
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+2   cane pole                      none
+--- stderr

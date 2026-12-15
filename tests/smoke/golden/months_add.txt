@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added fish entry: 5
+--- stderr
+--- after: fish info 5
+Months Fish  (Testus mensis)
+  Active months  June, July, August
+--- after exit: 0

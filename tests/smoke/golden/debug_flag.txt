@@ -1,0 +1,51 @@
+--- exit: 0
+--- stdout
+Fish (4)
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+
+Families (2)
+Id  Name
+1   Bass
+2   poopius
+
+Genera (1)
+Id  Name
+1   stinkus
+
+Baits (1)
+Id  Name      Bait type
+1   cornmeal  
+
+Lures (1)
+Id  Name     Lure type
+1   bighook  jig
+
+Rods (2)
+Id  Name                           Reel type
+1   7 ft medium-heavy baitcasting  baitcasting
+2   cane pole                      none
+--- stderr
+[debug]: debugging mode enabled
+[debug]: checking database path flag and environment variable
+[debug]: checking display units flag and environment variable
+[debug]: calling subcommand: list
+[debug]: SQL statement to issue (pre-processing): SELECT schema_version FROM db_info WHERE id = 1;
+[debug]: opened database: <WORK>/shared.db
+[debug]: SQL statement to issue (pre-processing): PRAGMA table_info(fish);
+[debug]: SQL statement to issue (pre-processing): PRAGMA table_info(fish);
+[debug]: SQL statement to issue (pre-processing): PRAGMA table_info(fish);
+[debug]: SQL statement to issue (pre-processing): SELECT id, common_name, scientific_name FROM fish;
+[debug]: no JSON object item was found matching: 'active_months
+'[debug]: no JSON object item was found matching: 'active_months
+'[debug]: no JSON object item was found matching: 'active_months
+'[debug]: no JSON object item was found matching: 'active_months
+'[debug]: SQL statement to issue (pre-processing): SELECT * FROM families ORDER BY name;
+[debug]: SQL statement to issue (pre-processing): SELECT * FROM genera ORDER BY name;
+[debug]: SQL statement to issue (pre-processing): SELECT * FROM baits ORDER BY name;
+[debug]: SQL statement to issue (pre-processing): SELECT * FROM lures ORDER BY name;
+[debug]: SQL statement to issue (pre-processing): SELECT * FROM rods ORDER BY name;
+[debug]: command return: 0

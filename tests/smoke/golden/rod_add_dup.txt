@@ -1,0 +1,10 @@
+--- exit: 5
+--- stdout
+--- stderr
+warning: 1 entry already exists with different data:
+  rod 'cane pole' (rod 2) differs in: reel_type, line_type
+warning: overwriting is not a merge - each one becomes exactly what the file holds, and any fields the file leaves out are cleared
+warning: overwrite them? [y/N]: 
+warning: ><(((o> operation aborted.
+error: ><(((o> nothing was written: 1 entry already exists with different data
+hint: --force overwrites them without asking

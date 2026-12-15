@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'Trolling' in technique must be lowercase, with no spaces at the start or end
+hint: technique is stored lowercase so that searches match every entry

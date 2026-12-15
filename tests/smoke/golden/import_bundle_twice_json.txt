@@ -1,0 +1,10 @@
+--- exit: 5
+--- stdout
+{
+	"error":	{
+		"code":	"duplicate",
+		"exit_code":	5,
+		"message":	"2 entries already exist with different data, first rod '7 ft medium-heavy baitcasting' (description)"
+	}
+}
+--- stderr

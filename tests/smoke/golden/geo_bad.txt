@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> failed to add geo area: invalid value
+hint: latitude is -90 to 90, longitude -180 to 180, radius_meters 1 to 99999

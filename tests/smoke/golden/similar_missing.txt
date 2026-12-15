@@ -1,0 +1,5 @@
+--- exit: 3
+--- stdout
+--- stderr
+error: ><(((o> no fish 'Nopeus nopeus' for similar_species
+hint: similar species are fish of this database, by scientific name; add that fish first

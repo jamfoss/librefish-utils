@@ -1,0 +1,37 @@
+--- exit: 0
+--- stdout
+{
+	"scientific_name":	"poopius fishus",
+	"common_name":	"poopfish",
+	"description":	"a stinky big fish",
+	"color":	"brown",
+	"catching":	"put poot in the water and youll catch it",
+	"rarity":	8,
+	"family":	"poopius",
+	"genus":	"stinkus",
+	"baits":	["cornmeal"],
+	"lures":	["bighook"],
+	"thumbnail":	{
+		"filename":	"fish.png",
+		"mime":	"image/png",
+		"base64":	"iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR42mOUm/CfgYGBiYGBgYGBAQATZQGxJ5766AAAAABJRU5ErkJggg=="
+	},
+	"primary_photo":	{
+		"filename":	"fish.jpg",
+		"mime":	"image/jpeg",
+		"base64":	"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAACAAIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC/RRRXyp9Af//Z"
+	},
+	"photos":	[{
+			"id":	1,
+			"filename":	"fish.webp",
+			"mime":	"image/webp",
+			"base64":	"UklGRh4AAABXRUJQVlA4TBEAAAAvAUAAAAfQxbr0qv+BiOh/AAA="
+		}, {
+			"id":	2,
+			"filename":	"fish.png",
+			"mime":	"image/png",
+			"caption":	"side view",
+			"base64":	"iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR42mOUm/CfgYGBiYGBgYGBAQATZQGxJ5766AAAAABJRU5ErkJggg=="
+		}]
+}
+--- stderr

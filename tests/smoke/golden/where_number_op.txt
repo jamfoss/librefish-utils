@@ -1,0 +1,6 @@
+--- exit: 0
+--- stdout
+Id  Common name   Rarity
+2   Mystery Fish  5
+4   poopfish      8
+--- stderr

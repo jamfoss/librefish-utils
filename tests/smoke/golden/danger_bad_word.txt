@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'poisonous' is not a valid danger
+hint: use one of: harmless, injury, venomous, electric ('librefish --help-more danger' shows what each one means)

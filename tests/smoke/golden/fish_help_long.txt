@@ -1,0 +1,23 @@
+--- exit: 0
+--- stdout
+Usage: librefish fish <command> [<args> | [OPTIONS]]
+
+Fish data with links to all other entities
+
+Commands:
+    list       List entries in fish and optionally apply filters
+    search     Find entries in fish matching a keyword or pattern
+    view       View an entry in fish
+    add        Add an entry in fish using a text editor with an empty template
+    import     Import entry data to fish from JSON files
+    modify     Modify an entry in fish, either in the editor or from a file
+    delete     Delete an entry in fish
+    export     Export an entry from fish in JSON format
+    template   Generate a template for editing and importing fish entry data
+
+Fields:
+    'librefish fish template' shows every field; --help-more shows their types
+
+'librefish fish <command> -h' shows the options of one command;
+'librefish --help-more fields' explains words, parameters, and data types.
+--- stderr

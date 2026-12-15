@@ -1,0 +1,14 @@
+--- exit: 0
+--- stdout
+[{
+		"id":	3
+	}, {
+		"id":	2
+	}, {
+		"id":	1
+	}, {
+		"id":	4,
+		"thumbnail":	"fish.png",
+		"primary_photo":	"fish.jpg"
+	}]
+--- stderr

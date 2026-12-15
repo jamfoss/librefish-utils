@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> name in 'baits' is too long (200 bytes, max 127)

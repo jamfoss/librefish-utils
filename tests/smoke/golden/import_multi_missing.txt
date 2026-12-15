@@ -1,0 +1,11 @@
+--- exit: 1
+--- stdout
+--- stderr
+error: ><(((o> cannot read <WORK>/none.json: file or directory does not exist
+--- after: fish list
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+--- after exit: 0

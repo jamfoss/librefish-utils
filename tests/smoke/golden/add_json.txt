@@ -1,0 +1,23 @@
+--- exit: 1
+--- stdout
+Usage: librefish fish add [OPTIONS]
+
+Add an entry in fish using a text editor with an empty template.
+
+    -h, --help            show this help message and exit
+    -e, --editor=<str>    text editor program to use
+
+Examples:
+  librefish fish add
+  librefish fish add --editor nano
+  EDITOR=vim librefish fish add
+
+--- stderr
+error: unknown option `--from-json=largemouth_bass.json`
+--- after: fish list
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+--- after exit: 0

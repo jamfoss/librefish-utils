@@ -1,0 +1,6 @@
+--- exit: 0
+--- stdout
+Id  Common name      Scientific name
+3   Largemouth Bass  Micropterus salmoides
+Number of matches found: 1
+--- stderr

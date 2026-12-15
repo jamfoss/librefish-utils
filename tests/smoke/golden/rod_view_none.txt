@@ -1,0 +1,15 @@
+--- exit: 2
+--- stdout
+Usage: librefish rod view <id | name> [OPTIONS]
+
+View an entry in rod.
+
+    -h, --help            show this help message and exit
+    -I, --include-images  include image data, base64 encoded
+
+Examples:
+  librefish rod view 3
+  librefish --json --include-null rod view 52 --include-images
+
+--- stderr
+error: ><(((o> no rod id or name provided

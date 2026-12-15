@@ -1,0 +1,9 @@
+--- exit: 0
+--- stdout
+--- stderr
+warning: '<WORK>/in/exists2.json' exists already; replace it? [y/N]: --- file: <WORK>/in/exists2.json
+{
+	"scientific_name":	"Plainus minimus",
+	"common_name":	"Plain Fish",
+	"edibility_status":	"edible"
+}

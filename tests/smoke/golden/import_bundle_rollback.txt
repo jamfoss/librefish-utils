@@ -1,0 +1,8 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> a fish needs a scientific_name
+--- after: lure list
+Id  Name     Lure type
+1   bighook  jig
+--- after exit: 0

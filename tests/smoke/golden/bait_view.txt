@@ -1,0 +1,5 @@
+--- exit: 0
+--- stdout
+cornmeal  (bait 1)
+  Fish  poopius fishus
+--- stderr

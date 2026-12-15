@@ -1,0 +1,18 @@
+--- exit: 0
+--- stdout
+Database check: <WORK>/shared.db
+  file integrity           ok
+  links between tables     ok
+
+Notes (not errors):
+  rod no fish uses         cane pole (rod 2)
+  family with only a name  Bass (family 1)
+  family with only a name  poopius (family 2)
+  genus with only a name   stinkus (genus 1)
+  bait with only a name    cornmeal (bait 1)
+  fish without a family    Mysterius incompletus (fish 2)
+  fish without a family    Plainus minimus (fish 1)
+  fish without a genus     Micropterus salmoides (fish 3)
+  fish without a genus     Mysterius incompletus (fish 2)
+  fish without a genus     Plainus minimus (fish 1)
+--- stderr

@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> 'Weeds' in structure must be lowercase, with no spaces at the start or end
+hint: structure is stored lowercase so that searches match every entry

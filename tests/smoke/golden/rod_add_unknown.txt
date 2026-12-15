@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> unknown field 'rod_power' for a rod
+hint: a rod takes: name, reel_type, technique, rod_length_min, rod_length_max, lure_weight_min, lure_weight_max, line_type, line_test_min, line_test_max, fly_line_weight_min, fly_line_weight_max, leader_type, leader_test, hook_type, hook_size_min, hook_size_max, description, thumbnail, primary_photo, photos

@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> <ROOT>/examples/data/gear_bundle.json is a bundle, not a lure file
+hint: import a bundle with 'librefish import <ROOT>/examples/data/gear_bundle.json'

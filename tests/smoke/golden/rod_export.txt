@@ -1,0 +1,20 @@
+--- exit: 0
+--- stdout
+{
+	"name":	"7 ft medium-heavy baitcasting",
+	"reel_type":	"baitcasting",
+	"technique":	"casting",
+	"rod_length_min":	213,
+	"rod_length_max":	213,
+	"lure_weight_min":	7,
+	"lure_weight_max":	28,
+	"line_type":	"fluorocarbon",
+	"line_test_min":	5.4,
+	"line_test_max":	9,
+	"hook_type":	"worm",
+	"hook_size_min":	"2/0",
+	"hook_size_max":	"5/0",
+	"description":	"Plastic worms and jigs around cover."
+}
+--- stderr
+warning: images are not included - importing this file carries no images

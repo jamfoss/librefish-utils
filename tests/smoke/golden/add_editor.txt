@@ -1,0 +1,12 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added fish entry: 5
+--- stderr
+--- after: fish list
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+5   Test Fish        Testus fishus
+--- after exit: 0

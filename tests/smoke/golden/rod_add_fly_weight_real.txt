@@ -1,0 +1,4 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> field 'fly_line_weight_min' expects a whole number, got: 5.5

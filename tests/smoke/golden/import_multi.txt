@@ -1,0 +1,16 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added fish entry 5 from file: <WORK>/in/multi_1.json
+success: ><(((o> added fish entry 6 from file: <WORK>/in/multi_2.json
+success: ><(((o> added fish entry 7 from file: <WORK>/in/multi_3.json
+--- stderr
+--- after: fish list
+Id  Common name      Scientific name
+1   Plain Fish       Plainus minimus
+2   Mystery Fish     Mysterius incompletus
+3   Largemouth Bass  Micropterus salmoides
+4   poopfish         poopius fishus
+5   Multi One        Multus unus
+6   Multi Two        Multus duo
+7   Multi Three      Multus tres
+--- after exit: 0

@@ -1,0 +1,9 @@
+--- exit: 0
+--- stdout
+check only, nothing was written
+  would add  none
+  unchanged  none
+  conflicts  1 fish
+    fish 'Micropterus salmoides' (fish 3) differs in: identification, color, other_names, habitat, depth_max, structure, active_months, speed_min, speed_max, feeding_zone, catching, common_weight_min, common_weight_max, record_weight, rarity, family, rods, genus, description, migration, water_temp_min, ...
+import would ask before overwriting it (or overwrite with --force)
+--- stderr

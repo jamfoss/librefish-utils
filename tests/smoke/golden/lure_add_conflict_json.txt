@@ -1,0 +1,10 @@
+--- exit: 5
+--- stdout
+{
+	"error":	{
+		"code":	"duplicate",
+		"exit_code":	5,
+		"message":	"1 entry already exists with different data, first lure 'bighook' (lure_type, weight_min, weight_max)"
+	}
+}
+--- stderr

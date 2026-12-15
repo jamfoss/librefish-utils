@@ -1,0 +1,7 @@
+--- exit: 0
+--- stdout
+success: ><(((o> deleted fish entry: 1
+--- stderr
+--- after: fish view 1
+error: ><(((o> no fish matching identifier '1'
+--- after exit: 3

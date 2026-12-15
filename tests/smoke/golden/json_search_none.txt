@@ -1,0 +1,7 @@
+--- exit: 3
+--- stdout
+{
+	"results":	[],
+	"matches_found":	0
+}
+--- stderr

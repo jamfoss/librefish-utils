@@ -1,0 +1,5 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> unknown key detected in bundle: bogus
+hint: a bundle holds schema_version, families, genera, baits, lures, rods and fish

@@ -1,0 +1,19 @@
+--- exit: 1
+--- stdout
+Usage: librefish fish list [OPTIONS]
+
+List entries in fish and optionally apply filters.
+
+    -h, --help            show this help message and exit
+    -f, --fields=<str>    filter displayed results by column name
+    -w, --where=<str>     filter results with FIELD=VALUE statements (repeatable)
+
+Examples:
+  librefish fish list
+  librefish fish list --fields='common_name,description'
+  librefish fish list --where water_type=freshwater
+  librefish fish list --where diet=herbivore --where caught_from_land=yes
+  librefish --json --include-null fish list --fields='id,common_name,active_months' --where active_months=6
+
+--- stderr
+error: unknown option `--skip-null`

@@ -1,0 +1,10 @@
+--- exit: 1
+--- stdout
+{
+	"error":	{
+		"code":	"database",
+		"exit_code":	1,
+		"message":	"<WORK>/special/v2.db uses table layout (schema) 2, but this librefish uses 1"
+	}
+}
+--- stderr
