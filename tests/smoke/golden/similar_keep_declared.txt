@@ -1,0 +1,8 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added 3 fish
+--- stderr
+--- after: fish view 5
+Keep A  (Keepa alpha)
+  Similar species  Keepa beta
+--- after exit: 0

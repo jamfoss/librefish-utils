@@ -730,8 +730,8 @@ bool librefish_input_add_fish_json(sqlite3 *db, cJSON *root, int *fish_id_out);
 bool librefish_input_update_fish_json(sqlite3 *db, cJSON *root, int fish_id);
 
 /**
- * @brief Replaces a fish's look-alike links (both directions) with the
- *        named fish.
+ * @brief Replaces the look-alike links a fish declared with the named
+ *        fish; links other fish declared to it are kept.
  * @param db           An open connection, inside a transaction.
  * @param fish_id      The fish.
  * @param names        A scientific name, a list of them, or null (clears).

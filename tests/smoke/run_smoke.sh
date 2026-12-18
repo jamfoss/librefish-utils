@@ -858,6 +858,12 @@ printf '%s\n' '{"fish": [{"common_name": "Smallmouth Bass", "scientific_name": "
 AFTER="fish view 6" run_case similar_bundle_later fresh -- import "$IN/similar_bundle.json"
 printf '%s\n' '{"fish": [{"common_name": "Smallmouth Bass", "scientific_name": "Micropterus dolomieu", "similar_species": ["Nopeus nopeus"]}]}' >"$IN/similar_bundle_missing.json"
 AFTER="fish view 5" run_case similar_bundle_missing fresh -- import "$IN/similar_bundle_missing.json"
+# Hotfix 2026-12-17: a fish's links stay when a later fish of the same
+# import writes its own, different list (similar_clear used to delete both
+# directions). A names B, B names only C: A must still show B, B both.
+printf '%s\n' '{"fish": [{"common_name": "Keep A", "scientific_name": "Keepa alpha", "similar_species": ["Keepa beta"]}, {"common_name": "Keep B", "scientific_name": "Keepa beta", "similar_species": ["Keepa gamma"]}, {"common_name": "Keep C", "scientific_name": "Keepa gamma"}]}' >"$IN/similar_keep.json"
+AFTER="fish view 5" run_case similar_keep_declared fresh -- import "$IN/similar_keep.json"
+AFTER="fish view 6" run_case similar_keep_reverse fresh -- import "$IN/similar_keep.json"
 run_case similar_fish_template shared -- fish template
 
 echo "$COUNT cases, mode: $MODE"

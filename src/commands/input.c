@@ -151,7 +151,7 @@ typedef struct {
  *              runs even with no column changes, so date_updated is set
  *              whenever anything about the fish changed
  *
- *      librefish_input_write_similar() clears both directions, then adds
+ *      librefish_input_write_similar() clears its own rows, then adds
  *                              each name. It refuses a fish naming itself
  *                              (CHECK rule on db-side also rejects), and
  *                              the skip_missing parameter is only different
