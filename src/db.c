@@ -517,9 +517,10 @@ static const char *const SCHEMA_STATEMENTS[] = {
     "    PRIMARY KEY (fish_id, rod_id)"
     ");",
 
-    /*   Look-alike species, easy to mistake for each other. Always stored in
-     *   both directions, so each fish shows the other and editing either
-     *   one changes both across the tables. */
+    /*   Look-alike species, easy to mistake for each other. One row per
+     *   link, owned by the fish that named the other (fish_id); reading
+     *   checks both columns, so each fish still shows the other. A link
+     *   stays while either fish names it. */
     "CREATE TABLE fish_similar ("
     "    fish_id    INTEGER NOT NULL REFERENCES fish(id) ON DELETE CASCADE,"
     "    similar_id INTEGER NOT NULL REFERENCES fish(id) ON DELETE CASCADE,"
@@ -2168,10 +2169,22 @@ bool librefish_db_add_geo_area(sqlite3 *db, int fish_id, const geo_area_t *geo)
 
 cJSON *librefish_db_similar_names(sqlite3 *db, int fish_id)
 {
+    /* Fix applied to related species import bug - a link counts in
+     * bidirectionally, the named fish species on both ends (the one it
+     * named and the one that named it, so UNION drops duplicates for
+     * when both fish name each other and generate the same entry in the
+     * table.
+     *
+     * Implementation Notes for bug fix:
+     * The 'IN' subquery keeps a fish row when its id is in the list that
+     * subquery returns.
+     * UNION joins two result lists and removes duplicates. */
     const char *sql =
-        "SELECT f.scientific_name FROM fish f JOIN fish_similar s "
-        "ON s.similar_id = f.id WHERE s.fish_id = ? ORDER BY "
-        "f.scientific_name;";
+        "SELECT f.scientific_name FROM fish f WHERE f.id IN ("
+        "   SELECT similar_id FROM fish_similar WHERE fish_id = ?1"
+        "   UNION"
+        "   SELECT fish_id FROM fish_similar WHERE similar_id = ?1"
+        ") ORDER BY f.scientific_name;";
     printty_debug("SQL statement to issue (pre-processing): %s\n", sql);
 
     sqlite3_stmt *stmt = NULL;
@@ -2194,9 +2207,12 @@ cJSON *librefish_db_similar_names(sqlite3 *db, int fish_id)
 
 bool librefish_db_similar_clear(sqlite3 *db, int fish_id)
 {
-    /* Both directions, the rows of this fish and the rows that name it */
+    /* Fixes bug by removing two-way (bidirectional) table linking and only
+     * delete the fishs own rows, never rows for another fish entry that it
+     * doesn't necessarily own even if it's a two-way reference. Rows where
+     * another fish named this one belong to that other fish and stay. */
     const char *sql =
-        "DELETE FROM fish_similar WHERE fish_id = ?1 OR similar_id = ?1;";
+        "DELETE FROM fish_similar WHERE fish_id = ?1;";
     printty_debug("SQL statement to issue (pre-processing): %s\n", sql);
 
     sqlite3_stmt *stmt = NULL;
@@ -2212,8 +2228,15 @@ bool librefish_db_similar_clear(sqlite3 *db, int fish_id)
 
 bool librefish_db_similar_add(sqlite3 *db, int fish_id, int similar_id)
 {
+    /* One row, owned by the fish that named the other one, the reverse
+     * direction is no longer stored. librefish_db_similar_names() reads
+     * both columns so each fish still shows the other. This fixes a bug
+     * during import where importing fish data that contains a similar
+     * species entry for a species which had not yet been imported gets
+     * cleared and overwritten later when that actual species gets
+     * imported if it has it's own (different) similar species list. */
     const char *sql = "INSERT OR IGNORE INTO fish_similar (fish_id, "
-                      "similar_id) VALUES (?1, ?2), (?2, ?1);";
+                      "similar_id) VALUES (?1, ?2);";
     printty_debug("SQL statement to issue (pre-processing): %s\n", sql);
 
     sqlite3_stmt *stmt = NULL;

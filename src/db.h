@@ -649,7 +649,8 @@ bool librefish_db_add_geo_area(sqlite3 *db, int fish_id, const geo_area_t *geo);
 cJSON *librefish_db_similar_names(sqlite3 *db, int fish_id);
 
 /**
- * @brief Removes every look-alike link of a fish, in both directions.
+ * @brief Removes the look-alike links a fish declared (its own rows);
+ *        links other fish declared to it stay.
  * @param db      An open connection.
  * @param fish_id The fish.
  * @return true on success, false on failure.
@@ -659,8 +660,9 @@ cJSON *librefish_db_similar_names(sqlite3 *db, int fish_id);
 bool librefish_db_similar_clear(sqlite3 *db, int fish_id);
 
 /**
- * @brief Links two fish as look-alikes, in both directions; an existing
- *        link is kept.
+ * @brief Links two fish as look-alikes: one row, owned by fish_id (the
+ *        fish that named the other); an existing link is kept.
+ *        librefish_db_similar_names() reads both directions.
  * @param db         An open connection.
  * @param fish_id    One fish.
  * @param similar_id The other (must differ: a CHECK rule).

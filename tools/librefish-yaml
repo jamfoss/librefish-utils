@@ -2,10 +2,9 @@
 # librefish-yaml - YAML <-> JSON for LibreFish data files, and checking them
 # against librefish itself.
 #
-# The LibreFish data repository stores every entry as a YAML file (easy to
-# read and review); librefish imports JSON. This script converts between the
-# two with yq (mikefarah's yq, YAML 1.2 rules: "NO", "yes" and "1:30" stay
-# text) and checks files the way the real import would.
+# The LibreFish data repository stores every entry as a YAML file but
+# librefish imports JSON. This script converts between the two with yq
+# (mikefarah's yq, YAML 1.2) and checks files the way the real import would.
 #
 # Usage:
 #   librefish-yaml template TABLE          an empty entry as YAML, with a
@@ -24,7 +23,7 @@
 #   LIBREFISH_BIN   the librefish program (default: next to this script,
 #                   then the repository root, then PATH)
 #
-# Needs: yq (https://github.com/mikefarah/yq), librefish. Plain POSIX sh.
+# Needs: yq (https://github.com/mikefarah/yq), librefish.
 # Exit status: 0 success, 1 a check or conversion failed, 2 bad usage.
 set -u
 
@@ -334,15 +333,41 @@ cmd_build() {
             LC_ALL=C sort >"$list"
         [ -s "$list" ] || continue
 
+        # Convert every file of the folder first, then import them all in
+        # ONE call. The import adds similar_species last, after every fish
+        # of that call exists, so a fish can name one whose file sorts
+        # after its own. One call per file would skip those links.
+        # Each JSON is named by its line number in $list (1.json, 2.json
+        # ...): two folders may hold the same file name, and the number
+        # leads back to the YAML file when the import reports an error.
+        jsondir="$WORK/json/$folder"
+        mkdir -p "$jsondir" || die "cannot make $jsondir"
+        set --
+        n=0
         while IFS= read -r file; do
             safety_check "$file" || die "build stopped at $file"
-            json="$WORK/entry.json"
+            n=$((n + 1))
+            json="$jsondir/$n.json"
             yq -p=yaml -o=json '.' "$file" >"$json" ||
                 die "build stopped: not valid YAML: $file"
-            "$LF" -p "$db" "$table" import "$json" >"$WORK/out.txt" 2>&1 ||
-                die "build stopped at $file: $(grep -m1 -i error "$WORK/out.txt")"
-            total=$((total + 1))
+            set -- "$@" "$json"
         done <"$list"
+
+        if ! "$LF" -p "$db" "$table" import "$@" >"$WORK/out.txt" 2>&1; then
+            # The text error does not name the file; the --json error does
+            # ("source"). A --check run repeats the import, saving nothing.
+            "$LF" -p "$db" --json "$table" import "$@" --check \
+                >"$WORK/error.json" 2>/dev/null
+            n=$(yq -p=json '.error.source // ""' "$WORK/error.json" \
+                2>/dev/null | sed 's#.*/##; s#\.json$##')
+            case $n in
+            '' | *[!0-9]*) file="a file in $data/$folder" ;;
+            *) file=$(sed -n "${n}p" "$list") ;;
+            esac
+            die "build stopped at $file: $(grep -m1 -i error "$WORK/out.txt")"
+        fi
+        grep -i 'warning' "$WORK/out.txt" >&2 || :
+        total=$((total + $#))
         echo "$folder: $(wc -l <"$list" | tr -d ' ') file(s)"
     done
 
