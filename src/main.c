@@ -45,8 +45,7 @@ int main(int argc, char **argv)
     char epilog[2048];
     librefish_help_overview(epilog, sizeof(epilog));
     snprintf(epilog + strlen(epilog), sizeof(epilog) - strlen(epilog), "%s",
-             "\n" SOFTWARE_NAME " database download: " DB_URL "\n"
-             "Report any bugs to " SOURCE_CODE_URL "\n"
+             "\nReport any bugs to " SOURCE_CODE_URL "\n"
              "Full documentation " SOURCE_CODE_DOCS_URL "\n"
              "or available locally via: 'man librefish'");
 

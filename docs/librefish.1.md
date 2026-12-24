@@ -22,9 +22,9 @@ librefish - administer and interact with a LibreFish database
 
 # DESCRIPTION
 
-**librefish** is a command line program used for managing and interacting with a local LibreFish database. The LibreFish database is an open-source project built on SQLite that is used to store fishing knowledge and data.
+**librefish** is a command line program used for managing and interacting with a local LibreFish database. A LibreFish database is a single SQLite file that stores fishing knowledge and data.
 
-This tool can be used either to generate an empty database for data input, or interface with an existing database (such as the publicly-available open source one, check the SEE ALSO section below for more information).
+This tool can be used either to generate an empty database for data input, or interface with an existing database (such as one built from data files with **librefish-yaml**(1), see the SEE ALSO section below).
 
 The core CLI utility has several standard operations, including:
 
@@ -572,6 +572,6 @@ Copyright 2026 Jacob A. Marino (JX), jamfoss.com. For all license information, s
 
 **librefish-img**(1), **librefish-yaml**(1), **chafa**(1), **yq**(1), **jq**(1)
 
-Download the pre-built public LibreFish database for local use with this program: <https://librefish.org/downloads/fish.db> or build the public LibreFish database from source: <https://github.com/jamfoss/librefish>
+Build a database of your own from data files with **librefish-yaml**(1). Browse the curated public LibreFish database: <https://librefish.org>
 
 Full documentation <https://librefish.org/docs/tools/> or available in the source code repository <https://github.com/jamfoss/librefish-utils/tree/main/docs>

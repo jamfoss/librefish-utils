@@ -225,13 +225,13 @@ editor</a></li>
 <strong>genus</strong>.</p>
 <h1 id="description">DESCRIPTION</h1>
 <p><strong>librefish</strong> is a command line program used for
-managing and interacting with a local LibreFish database. The LibreFish
-database is an open-source project built on SQLite that is used to store
-fishing knowledge and data.</p>
+managing and interacting with a local LibreFish database. A LibreFish
+database is a single SQLite file that stores fishing knowledge and
+data.</p>
 <p>This tool can be used either to generate an empty database for data
-input, or interface with an existing database (such as the
-publicly-available open source one, check the SEE ALSO section below for
-more information).</p>
+input, or interface with an existing database (such as one built from
+data files with <strong>librefish-yaml</strong>(1), see the SEE ALSO
+section below).</p>
 <p>The core CLI utility has several standard operations, including:</p>
 <ul>
 <li>Creating a new local LibreFish database</li>
@@ -807,12 +807,10 @@ class="uri">https://github.com/jamfoss/librefish-utils</a>.</p>
 <p><strong>librefish-img</strong>(1),
 <strong>librefish-yaml</strong>(1), <strong>chafa</strong>(1),
 <strong>yq</strong>(1), <strong>jq</strong>(1)</p>
-<p>Download the pre-built public LibreFish database for local use with
-this program: <a href="https://librefish.org/downloads/fish.db"
-class="uri">https://librefish.org/downloads/fish.db</a> or build the
-public LibreFish database from source: <a
-href="https://github.com/jamfoss/librefish"
-class="uri">https://github.com/jamfoss/librefish</a></p>
+<p>Build a database of your own from data files with
+<strong>librefish-yaml</strong>(1). Browse the curated public LibreFish
+database: <a href="https://librefish.org"
+class="uri">https://librefish.org</a></p>
 <p>Full documentation <a href="https://librefish.org/docs/tools/"
 class="uri">https://librefish.org/docs/tools/</a> or available in the
 source code repository <a

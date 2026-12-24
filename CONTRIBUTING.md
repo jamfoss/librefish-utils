@@ -3,7 +3,7 @@
 This guide is for contributing to the **CLI tool itself** - C code, the build tooling, tests.
 
 > [!IMPORTANT]
-> If you're looking to contribute actual fish *data* instead of code (such as species facts, catching tips, corrections), see [librefish/CONTRIBUTING.md](https://github.com/jamfoss/librefish/blob/main/CONTRIBUTING.md). Unlike this repository, there is no actual coding required there at all, just filling out submission data through forms.
+> If you're looking to contribute actual fish *data* instead of code (such as species facts, catching tips, corrections), use the Contribute page on the [LibreFish website](https://librefish.org). Unlike this repository, there is no actual coding required there at all, just fill in what you know.
 
 ## Before you start
 
@@ -58,4 +58,4 @@ Python code is formatted with `black` and checked with `flake8`, at 80 columns: 
 
 ## Questions?
 
-Open an issue or discussion. If you're not sure whether something belongs here or in the [librefish](https://github.com/jamfoss/librefish) data repo, you can also ask there, as questions can be redirected between the two repositories since the split isn't always obvious from the outside as to what each repository is which - basically, ask in any repo and someone will get you an answer and some help.
+Open an issue or discussion. If you're not sure whether something belongs here or is about the fish data itself, ask here anyway - questions about the data can be passed on, and someone will get you an answer and some help.

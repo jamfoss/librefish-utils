@@ -10,8 +10,7 @@
 
 /* Create or overwrite a database file with the standard schema. Built-in
  * checking to prevent accidental or potential overwriting of the existing
- * database, since it is highly uncommon usage to overwrite the existing
- * public database. */
+ * database. */
 int librefish_command_init(int argc, const char **argv, const char *db_path,
                            bool force)
 {

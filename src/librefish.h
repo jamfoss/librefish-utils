@@ -21,8 +21,6 @@
 #define URL             "https://librefish.org"
 /** @brief The documentation website. */
 #define DOCS_URL        "https://librefish.org/docs/tools"
-/** @brief Where the public database can be downloaded. */
-#define DB_URL          "https://librefish.org/downloads/fish.db"
 /** @brief The source code repository. */
 #define SOURCE_CODE_URL "https://github.com/jamfoss/librefish-utils"
 /** @brief The developer documentation in the repository. */

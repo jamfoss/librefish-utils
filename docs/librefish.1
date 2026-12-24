@@ -18,13 +18,13 @@ librefish \- administer and interact with a LibreFish database
 .SH DESCRIPTION
 \f[B]librefish\f[R] is a command line program used for managing and
 interacting with a local LibreFish database.
-The LibreFish database is an open\-source project built on SQLite that
-is used to store fishing knowledge and data.
+A LibreFish database is a single SQLite file that stores fishing
+knowledge and data.
 .PP
 This tool can be used either to generate an empty database for data
-input, or interface with an existing database (such as the
-publicly\-available open source one, check the SEE ALSO section below
-for more information).
+input, or interface with an existing database (such as one built from
+data files with \f[B]librefish\-yaml\f[R](1), see the SEE ALSO section
+below).
 .PP
 The core CLI utility has several standard operations, including:
 .IP \[bu] 2
@@ -612,12 +612,10 @@ source code repository for more information, located here: \c
 \f[B]librefish\-img\f[R](1), \f[B]librefish\-yaml\f[R](1),
 \f[B]chafa\f[R](1), \f[B]yq\f[R](1), \f[B]jq\f[R](1)
 .PP
-Download the pre\-built public LibreFish database for local use with
-this program: \c
-.UR https://librefish.org/downloads/fish.db
-.UE \c
-\ or build the public LibreFish database from source: \c
-.UR https://github.com/jamfoss/librefish
+Build a database of your own from data files with
+\f[B]librefish\-yaml\f[R](1).
+Browse the curated public LibreFish database: \c
+.UR https://librefish.org
 .UE \c
 .PP
 Full documentation \c

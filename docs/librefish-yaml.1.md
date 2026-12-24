@@ -183,4 +183,4 @@ License 2.0: see the file 'LICENSE' in the source code repository,
 
 **librefish**(1), **librefish-img**(1), **yq**(1)
 
-The data files and their guides: <https://github.com/jamfoss/librefish>
+The LibreFish website: <https://librefish.org>

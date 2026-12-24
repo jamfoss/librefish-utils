@@ -2,12 +2,12 @@
 
 ![Title Logo Full](examples/LibreFish_title_full.png)
 
-A collection of utilities for managing and interacting with a [LibreFish](https://github.com/jamfoss/librefish) database.
+A collection of utilities for building, managing and interacting with a LibreFish database.
 
 ![Demo](examples/demo.gif)
 
 > [!NOTE]
-> This repository is only used to house the core tools and utilities for managing and interacting with the database, it does not contain any fish data. Please navigate to [librefish data repository](https://github.com/jamfoss/librefish) to see the full database.
+> This repository is only used to house the core tools and utilities for managing and interacting with the database, it does not contain any fish data. A curated, public and searchable LibreFish database can be browsed on the [LibreFish website](https://librefish.org); these tools let you build and keep a fishing database of your own locally. As of this current release, there is not a publicly-available version of the LibreFish Fish Database.
 
 > [!IMPORTANT]
 > This project is in v0.1.0 **Beta** release, with a v1 stable release fast on the way.
@@ -24,7 +24,7 @@ A collection of utilities for managing and interacting with a [LibreFish](https:
     - [Optional](#optional)
   - [Building](#building)
     - [Build Options](#build-options)
-- [Public Database](#public-database)
+- [Building a Database From Data Files](#building-a-database-from-data-files)
 - [Usage](#usage)
   - [Syntax](#syntax)
   - [Basic](#basic)
@@ -39,21 +39,20 @@ A collection of utilities for managing and interacting with a [LibreFish](https:
 
 ## Overview
 
-This repository contains the source code for building the LibreFish CLI command, along with a collection of various helper utilities and scripts supporting the core program. These tools are collectively used for administering and managing a LibreFish database instance, and is a required core component of the public [LibreFish Database](https://github.com/jamfoss/LibreFish).
+This repository contains the source code for building the LibreFish CLI command, along with a collection of various helper utilities and scripts supporting the core program. These tools are collectively used for administering and managing a LibreFish database instance, and are the core component the LibreFish website's own database is built with.
 
 ### Common Confusion
 
-The term *LibreFish* itself refers to the public database (the full name being _"LibreFishDB"_), not just the CLI tool and utilities included in this repository. The core CLI utility used to administer the LibreFish database is also called `librefish`. There are several ways these tools in this repository can be used:
+The term *LibreFish* itself refers to the curated database and website (the full name being _"LibreFishDB"_), not just the CLI tool and utilities included in this repository. The core CLI utility used to administer the LibreFish database is also called `librefish`. There are several ways these tools in this repository can be used:
 
-1. Building and populating your own **local fish database**, completely independent of the public database and offline (personal use);
-2. Downloading, or cloning and building, the **public LibreFish database** (open source);
-3. Using the LibreFish API CLI interface to interact with the most up-to-date public database in real-time via network queries;
+1. Building and populating your own **local fish database**, completely independent and offline (personal use);
+2. Building a database from YAML or JSON data files, such as the examples in `examples/data/`;
+3. Using the LibreFish API (planned) to query the LibreFish website's database over the network;
 
 > [!NOTE]
-> For more information about what the LibreFish (database) project is, see here:
-> [LibreFish](https://github.com/jamfoss/librefish)
+> For more information about what the LibreFish (database) project is, see the [LibreFish website](https://librefish.org).
 >
-> If you are uninterested-in or unconcerned with the public database and just want to use these tools to build and complete your own personal fishing database, then disregard the various mentions and links to the LibreFish database / project throughout this document.
+> If you are uninterested-in or unconcerned with the LibreFish website's database and just want to use these tools to build and complete your own personal fishing database, then disregard the various mentions and links to the LibreFish database / project throughout this document.
 
 The tools included in this repository are intended to be cross platform and compile against the various major OSs that have the capability to compile C99 code. Any bugs or issues can be reported in the 'issues' tab.
 
@@ -84,7 +83,7 @@ librefish -p "$HOME/fish.db" init
 ```
 
 > [!NOTE]
-> If you are using the [public LibreFish database](https://github.com/jamfoss/librefish), skip this step. There are different steps for building the database itself from source using the public LibreFish data repository, see [building the public LibreFish database from source](https://github.com/jamfoss/librefish/blob/main/README.md#building-database-from-source)
+> If you already have a database file (for example one built from data files, see [Building a Database From Data Files](#building-a-database-from-data-files)), skip this step.
 
 #### Set a path to a database via the environment variable
 ```sh
@@ -225,27 +224,25 @@ The following table shows a list of parameters that can be passed to `make` for 
 | `make install`               | full build and installation                   |
 | `make uninstall`, `make clean` | uninstall, remove build artifacts           |
 
-## Public Database
+## Building a Database From Data Files
 
-There are two ways to get the public LibreFish database. Both make one file, which every command can use once `LIBREFISH_DB_PATH` points to it:
-
-```sh
-export LIBREFISH_DB_PATH="$HOME/fish.db"
-```
-
-#### Download the pre-built database
-```sh
-curl -fL -o "$HOME/fish.db" https://librefish.org/downloads/fish.db
-```
-
-#### Build the database from source
+A database can be built from a folder of YAML (or JSON) data files, one file per entry, in the LibreFish data format. The curated LibreFish database is not available for download at this time (it can be browsed on the [LibreFish website](https://librefish.org)), but the same tools build a database from your own files or from the examples in this repository:
 
 This needs `librefish` and `librefish-yaml` (both installed by `make install`), and Mike Farah's [yq](https://github.com/mikefarah/yq).
 
 ```sh
-git clone https://github.com/jamfoss/librefish.git
-cd librefish
-librefish-yaml build data "$HOME/fish.db"
+# one YAML file per entry: mydata/fish/<family>/<genus_species>.yaml
+mkdir -p mydata/fish/centrarchidae
+librefish-yaml to-yaml examples/data/fish/bluegill_minimal.json > mydata/fish/centrarchidae/lepomis_macrochirus.yaml
+# (or start from an empty entry: librefish-yaml template fish > ...)
+librefish-yaml build mydata "$HOME/fish.db"
+export LIBREFISH_DB_PATH="$HOME/fish.db"
+```
+
+The JSON examples in `examples/data/fish/` can also be added straight to an existing database:
+
+```sh
+librefish fish import examples/data/fish/largemouth_bass_full.json
 ```
 
 > [!NOTE]
@@ -503,7 +500,7 @@ for f in *.json; do librefish-yaml to-yaml "$f" > "${f%.json}.yaml"; done
 
 Want to help build or fix the CLI itself? See **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
-To contribute fish data or fishing information that you'd like to see in the database (instead of code), see [librefish/CONTRIBUTING.md](https://github.com/jamfoss/librefish/blob/main/CONTRIBUTING.md).
+To contribute fish data or fishing information that you'd like to see in the LibreFish database (instead of code), use the Contribute page on the [LibreFish website](https://librefish.org).
 
 > [!TIP]
 > Developers looking to contribute to this repository should also review the [Development Documentation](docs/DEVDOCS.md) after first reviewing the [contributing guidelines](CONTRIBUTING.md).
@@ -512,12 +509,11 @@ To contribute fish data or fishing information that you'd like to see in the dat
 
 Apache License 2.0 - [LICENSE](LICENSE). Copies and forks must keep the copyright notices and pass on the credits in [NOTICE](NOTICE).
 
-The libraries in `vendor/` keep their own licenses. The LibreFish data is licensed separately: see [LICENSING.md](https://github.com/jamfoss/librefish/blob/main/LICENSING.md).
+The libraries in `vendor/` keep their own licenses. The curated LibreFish database is not part of this repository and is not covered by this license; databases you build yourself with these tools are your own.
 
 ## See Also
 
-- [LibreFish DB](https://github.com/jamfoss/librefish): A free, open source and public database for storing educational information about fishing and angling.
-- [LibreFish WebUI](https://github.com/jamfoss/librefish-webui): Source code and files for running the LibreFish DB web application.
+- [LibreFish](https://librefish.org): The LibreFish website, a free resource for browsing the curated LibreFish database of fishing and angling information.
 
 <p align="center">
     <img src="examples/LibreFish_title_small.png" alt="Title Logo Compact" width="150">
