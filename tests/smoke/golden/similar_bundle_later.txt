@@ -2,7 +2,7 @@
 --- stdout
 success: ><(((o> added 2 fish
 --- stderr
---- after: fish view 6
-Spotted Bass  (Micropterus punctulatus)
-  Similar species  Micropterus dolomieu
+--- after: fish view 5
+Smallmouth Bass  (Micropterus dolomieu)
+  Similar species  Micropterus punctulatus, Micropterus salmoides
 --- after exit: 0
