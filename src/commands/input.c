@@ -27,16 +27,18 @@
 #include "commands.h"
 
 /** @brief Most fields one entry's JSON can set or clear. */
-#define LIBREFISH_INPUT_MAX_FIELDS  64
-/** @brief Most names in one list (baits, lures, rods) and most geo areas. */
-#define LIBREFISH_INPUT_MAX_RELATED 16
+#define LIBREFISH_INPUT_MAX_FIELDS 64
+/** @brief Most names in one list (baits, lures, rods). */
+#define LIBREFISH_INPUT_MAX_NAMES  64
+/** @brief Most geo areas that can be accepted. */
+#define LIBREFISH_INPUT_MAX_GEO    100000
 
 /**
  * @brief Everything collected from one entry's JSON, checked and converted,
  *        before anything is written. Filled by collect_json() or
  *        collect_entity(), written in one transaction afterwards.
+ *        Never copied, it owns the heap block in geo.
  *
- * About 49 KB: always a local (or static) of the command, never copied.
  * Collect everything, report the first problem, then write via the
  * collect_*() pair. Images load last so bad fields don't waste resources.
  */
@@ -55,15 +57,16 @@ typedef struct {
     /** The names to link, one list per linked shared table, at the same
      * index as librefish_db_entity_at(). A given list replaces the fish's
      * old links, an empty one (or null) removes them all */
-    char links[LIBREFISH_TABLES_MAX][LIBREFISH_INPUT_MAX_RELATED]
+    char links[LIBREFISH_TABLES_MAX][LIBREFISH_INPUT_MAX_NAMES]
               [LIBREFISH_NAME_MAX + 1];
     int link_count[LIBREFISH_TABLES_MAX]; /**< per linked table: how many names
                                            */
     bool links_given[LIBREFISH_TABLES_MAX]; /**< per linked table: a list was
                                                given (it replaces) */
 
-    geo_area_t geo[LIBREFISH_INPUT_MAX_RELATED]; /**< geo areas to add */
+    geo_area_t *geo; /**< geo areas to add */
     int geo_count; /**< the number of geo areas */
+    int geo_capacity; /**< how many geo areas the memory block has room for */
     bool clear_geo; /**< remove the existing geo areas before adding */
 
     librefish_images_input_t images; /**< the images given */
@@ -194,6 +197,11 @@ static void input_init(input_t *in)
 static void input_free(input_t *in)
 {
     librefish_images_free(&in->images);
+
+    free(in->geo);
+    in->geo = NULL;
+    in->geo_count = 0;
+    in->geo_capacity = 0;
 }
 
 /*
@@ -680,6 +688,47 @@ static bool resolve_json_value(sqlite3 *db, const char *key, field_type_t type,
 }
 
 /**
+ * @brief Make sure in->geo has room for one more geo area, growing the
+ *        block of memory when it is full. Start with 16 areas, then twice
+ *        as many each time, up to LIBREFISH_INPUT_MAX_GEO.
+ * @param in The input struct.
+ * @return true when there is room; false after reporting an error (out of
+ *         memory). On false, the block and areas already in it are
+ *         unchanged, and input_free() still frees them.
+ * @par Callers
+ *      input.c: add_geo_json()
+ */
+static bool reserve_geo(input_t *in)
+{
+    if (in->geo_count < in->geo_capacity) return true;
+
+    /* Full (or no block yet, when both are 0) pick the new size. Doubling
+     * keeps the number of realloc() calls small. Never grow past the
+     * limit, add_geo_json() refuses more areas than that. */
+    int new_capacity = (in->geo_capacity == 0) ? 16 : in->geo_capacity * 2;
+    if (new_capacity > LIBREFISH_INPUT_MAX_GEO) {
+        new_capacity = LIBREFISH_INPUT_MAX_GEO;
+    }
+
+    /* Grow into a temporary pointer. On failure, realloc() returns us NULL
+     * and leaves the old block valid, which is still ours to free.
+     * Using in->geo == NULL, realloc() acts similar to malloc(), the size
+     * is determined in size_t (same type realloc() takes), so
+     * multiplication can't overflow an integer. */
+    geo_area_t *bigger =
+        realloc(in->geo, (size_t)new_capacity * sizeof(*bigger));
+    if (bigger == NULL) {
+        librefish_error(LIBREFISH_ERROR_NO_MEMORY,
+                        "ran out of memory during geo areas allocation");
+        return false;
+    }
+
+    in->geo = bigger;
+    in->geo_capacity = new_capacity;
+    return true;
+}
+
+/**
  * @brief Adds one geo area object to the input.
  * @param in  The input.
  * @param obj {"latitude", "longitude", "radius_meters", ["label"],
@@ -690,10 +739,9 @@ static bool resolve_json_value(sqlite3 *db, const char *key, field_type_t type,
  */
 static bool add_geo_json(input_t *in, cJSON *obj)
 {
-    if (in->geo_count >= LIBREFISH_INPUT_MAX_RELATED) {
-        librefish_error(LIBREFISH_ERROR_INVALID_VALUE,
-                        "too many geo areas (max %d)",
-                        LIBREFISH_INPUT_MAX_RELATED);
+    if (in->geo_count >= LIBREFISH_INPUT_MAX_GEO) {
+        librefish_error(LIBREFISH_ERROR_TOO_LARGE,
+                        "too many geo areas (max %d)", LIBREFISH_INPUT_MAX_GEO);
         return false;
     }
 
@@ -723,6 +771,13 @@ static bool add_geo_json(input_t *in, cJSON *obj)
         }
     }
 
+    /* Reallocate memory to grow dynamically when a lot of geo areas are
+     * provided at once, handle memory checking and errors. Writes
+     * directly into in->geo[in->geo_count] which must exist, and must
+     * come after the label and country checks so that a bad entry
+     * doesn't grow the memory block. */
+    if (!reserve_geo(in)) return false;
+
     if (!librefish_util_parse_geo_area_json(obj, &in->geo[in->geo_count])) {
         librefish_error(LIBREFISH_ERROR_INVALID_VALUE,
                         "invalid geo area in field 'geo'");
@@ -750,10 +805,10 @@ static bool add_name(input_t *in, int table, const char *key, const char *name)
 {
     if (!check_name(key, name)) return false;
 
-    if (in->link_count[table] >= LIBREFISH_INPUT_MAX_RELATED) {
+    if (in->link_count[table] >= LIBREFISH_INPUT_MAX_NAMES) {
         librefish_error(LIBREFISH_ERROR_TOO_LARGE,
                         "too many values for %s (max %d)", key,
-                        LIBREFISH_INPUT_MAX_RELATED);
+                        LIBREFISH_INPUT_MAX_NAMES);
         return false;
     }
 

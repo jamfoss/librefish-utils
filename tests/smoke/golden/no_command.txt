@@ -30,7 +30,6 @@ Commands:
     family     Families
     genus      Genera
 
-LibreFish database download: https://librefish.org/downloads/fish.db
 Report any bugs to https://github.com/jamfoss/librefish-utils
 Full documentation https://github.com/jamfoss/librefish-utils/tree/main/docs
 or available locally via: 'man librefish'

@@ -1,0 +1,48 @@
+--- exit: 0
+--- stdout
+success: ><(((o> added fish entry 5 from file: <WORK>/geo_40.json
+--- stderr
+--- after: fish view 5
+Test  (Geous multus)
+  Geo  40
+    30, -80  within 1000 m  P0
+    30.0001, -80  within 1000 m  P1
+    30.0002, -80  within 1000 m  P2
+    30.0003, -80  within 1000 m  P3
+    30.0004, -80  within 1000 m  P4
+    30.0005, -80  within 1000 m  P5
+    30.0006, -80  within 1000 m  P6
+    30.0007, -80  within 1000 m  P7
+    30.0008, -80  within 1000 m  P8
+    30.0009, -80  within 1000 m  P9
+    30.001, -80  within 1000 m  P10
+    30.0011, -80  within 1000 m  P11
+    30.0012, -80  within 1000 m  P12
+    30.0013, -80  within 1000 m  P13
+    30.0014, -80  within 1000 m  P14
+    30.0015, -80  within 1000 m  P15
+    30.0016, -80  within 1000 m  P16
+    30.0017, -80  within 1000 m  P17
+    30.0018, -80  within 1000 m  P18
+    30.0019, -80  within 1000 m  P19
+    30.002, -80  within 1000 m  P20
+    30.0021, -80  within 1000 m  P21
+    30.0022, -80  within 1000 m  P22
+    30.0023, -80  within 1000 m  P23
+    30.0024, -80  within 1000 m  P24
+    30.0025, -80  within 1000 m  P25
+    30.0026, -80  within 1000 m  P26
+    30.0027, -80  within 1000 m  P27
+    30.0028, -80  within 1000 m  P28
+    30.0029, -80  within 1000 m  P29
+    30.003, -80  within 1000 m  P30
+    30.0031, -80  within 1000 m  P31
+    30.0032, -80  within 1000 m  P32
+    30.0033, -80  within 1000 m  P33
+    30.0034, -80  within 1000 m  P34
+    30.0035, -80  within 1000 m  P35
+    30.0036, -80  within 1000 m  P36
+    30.0037, -80  within 1000 m  P37
+    30.0038, -80  within 1000 m  P38
+    30.0039, -80  within 1000 m  P39
+--- after exit: 0

@@ -637,8 +637,8 @@ bool librefish_db_add_geo_area(sqlite3 *db, int fish_id, const geo_area_t *geo);
  */
 
 /**
- * @brief The scientific names of a fish's look-alike species, in name
- *        order.
+ * @brief The scientific names of the look-alike species a fish declared
+ *        (its own rows only, one direction), in name order.
  * @param db      An open connection.
  * @param fish_id The fish.
  * @return A new array of strings (empty when it has none), or NULL on
@@ -661,8 +661,9 @@ bool librefish_db_similar_clear(sqlite3 *db, int fish_id);
 
 /**
  * @brief Links two fish as look-alikes: one row, owned by fish_id (the
- *        fish that named the other); an existing link is kept.
- *        librefish_db_similar_names() reads both directions.
+ *        fish that named the other); an existing link is kept. Only
+ *        fish_id shows the link: librefish_db_similar_names() reads a
+ *        fish's own rows, never the ones other fish declared to it.
  * @param db         An open connection.
  * @param fish_id    One fish.
  * @param similar_id The other (must differ: a CHECK rule).

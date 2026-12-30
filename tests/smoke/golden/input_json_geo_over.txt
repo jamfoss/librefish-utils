@@ -1,0 +1,7 @@
+--- exit: 4
+--- stdout
+--- stderr
+error: ><(((o> too many geo areas (max 100000)
+--- after: fish view 5
+error: ><(((o> no fish matching identifier '5'
+--- after exit: 3

@@ -439,7 +439,20 @@ printf '{"common_name":"Test","scientific_name":"Speedus numerus","speed_max":"1
 printf '{"common_name":"Test","scientific_name":"Baitus emptius","baits":["worm",""]}\n' >"$WORK/bait_empty.json"
 printf '{"common_name":"Test","scientific_name":"Baitus longus","baits":"%s"}\n' "$LONG" >"$WORK/bait_long.json"
 printf '{"common_name":"Test","scientific_name":"Baitus duplus","baits":["a"],"baits":["b"]}\n' >"$WORK/bait_dup.json"
-printf '{"common_name":"Test","scientific_name":"Baitus plenus","baits":[%s"x"]}\n' "$(printf '"b%d",' $(seq 1 16))" >"$WORK/bait_17.json"
+printf '{"common_name":"Test","scientific_name":"Baitus plenus","baits":[%s"x"]}\n' "$(printf '"b%d",' $(seq 1 64))" >"$WORK/bait_65.json"
+# Geo areas grow with realloc() (16, 32, 64, ...): 40 areas take two
+# reallocs; 100001 is one over LIBREFISH_INPUT_MAX_GEO.
+geo_json() {
+    awk -v n="$1" -v sci="$2" 'BEGIN {
+        printf "{\"common_name\":\"Test\",\"scientific_name\":\"%s\",\"geo\":[", sci
+        for (i = 0; i < n; i++)
+            printf "%s{\"latitude\":%.4f,\"longitude\":-80,\"radius_meters\":1000,\"label\":\"P%d\"}",
+                (i ? "," : ""), 30 + i / 10000, i
+        print "]}"
+    }'
+}
+geo_json 40 "Geous multus" >"$WORK/geo_40.json"
+geo_json 100001 "Geous nimius" >"$WORK/geo_100001.json"
 from_case input_dup_field 3 '{"color": "blue", "color": "red"}'
 AFTER="--json fish view 3" from_case input_dup_baits 3 '{"baits": "worm", "baits": "minnow"}'
 AFTER="--json fish view 3" from_case input_bait_list 3 '{"baits": ["worm", "minnow"], "lures": "jig"}'
@@ -451,7 +464,9 @@ AFTER="--json fish view 5" run_case input_json_str_num_ok fresh --  \
 run_case input_json_bait_empty fresh -- fish import "$WORK/bait_empty.json"
 run_case input_json_bait_long fresh -- fish import "$WORK/bait_long.json"
 run_case input_json_bait_dup fresh -- fish import "$WORK/bait_dup.json"
-run_case input_json_bait_17 fresh -- fish import "$WORK/bait_17.json"
+run_case input_json_bait_65 fresh -- fish import "$WORK/bait_65.json"
+AFTER="fish view 5" run_case input_json_geo_40 fresh -- fish import "$WORK/geo_40.json"
+AFTER="fish view 5" run_case input_json_geo_over fresh -- fish import "$WORK/geo_100001.json"
 from_case input_text_too_long 3 "{\"description\": \"$(printf 'd%.0s' $(seq 1 70000))\"}"
 run_case export_full_disk shared -- fish export 3 --output=/dev/full
 
@@ -842,10 +857,13 @@ run_case where_too_many shared -- fish list -w rarity=1 -w rarity=1 -w rarity=1 
 run_case where_injection shared -- fish list --where "common_name' OR 1=1--=x"
 run_case where_injection_value shared -- fish list --where "structure=x' OR '1'='1"
 run_case list_extra_arg shared -- fish list extra
-# Similar species: by scientific name, both directions, replaced by a list
-AFTER="fish view 4" from_case similar_add 3 '{"similar_species": ["poopius fishus"]}'
-AFTER="--json fish view 4" from_case similar_string 3 '{"similar_species": "poopius fishus"}'
-AFTER="fish view 3" from_case similar_two 1 '{"similar_species": ["Micropterus salmoides", "Mysterius incompletus"]}'
+# Similar species: by scientific name, replaced by a list. One direction
+# only (2026-12-29): a link shows on the fish that named the other, never
+# on the named fish (export/modify would otherwise copy it back as its own).
+AFTER="fish view 3" from_case similar_add 3 '{"similar_species": ["poopius fishus"]}'
+AFTER="--json fish view 3" from_case similar_string 3 '{"similar_species": "poopius fishus"}'
+AFTER="fish view 1" from_case similar_two 1 '{"similar_species": ["Micropterus salmoides", "Mysterius incompletus"]}'
+AFTER="fish view 4" from_case similar_reverse_hidden 3 '{"similar_species": ["poopius fishus"]}'
 AFTER="fish view 4" from_case similar_clear 3 '{"similar_species": null}'
 from_case similar_missing 3 '{"similar_species": ["Nopeus nopeus"]}'
 from_case similar_self 3 '{"similar_species": ["Micropterus salmoides"]}'
@@ -853,14 +871,15 @@ from_case similar_number 3 '{"similar_species": [5]}'
 from_case similar_object 3 '{"similar_species": {"name": "x"}}'
 from_case similar_digits 3 '{"similar_species": ["42"]}'
 printf '%s\n' '{"common_name": "Smallmouth Bass", "scientific_name": "Micropterus dolomieu", "similar_species": ["Micropterus salmoides"]}' >"$IN/smallmouth.json"
-AFTER="fish view 3" run_case similar_import fresh -- fish import "$IN/smallmouth.json"
+AFTER="fish view 5" run_case similar_import fresh -- fish import "$IN/smallmouth.json"
 printf '%s\n' '{"fish": [{"common_name": "Smallmouth Bass", "scientific_name": "Micropterus dolomieu", "similar_species": ["Micropterus punctulatus", "Micropterus salmoides"]}, {"common_name": "Spotted Bass", "scientific_name": "Micropterus punctulatus"}]}' >"$IN/similar_bundle.json"
-AFTER="fish view 6" run_case similar_bundle_later fresh -- import "$IN/similar_bundle.json"
+AFTER="fish view 5" run_case similar_bundle_later fresh -- import "$IN/similar_bundle.json"
 printf '%s\n' '{"fish": [{"common_name": "Smallmouth Bass", "scientific_name": "Micropterus dolomieu", "similar_species": ["Nopeus nopeus"]}]}' >"$IN/similar_bundle_missing.json"
 AFTER="fish view 5" run_case similar_bundle_missing fresh -- import "$IN/similar_bundle_missing.json"
 # Hotfix 2026-12-17: a fish's links stay when a later fish of the same
 # import writes its own, different list (similar_clear used to delete both
-# directions). A names B, B names only C: A must still show B, B both.
+# directions). A names B, B names only C: A must still show B, and B
+# shows only C (one direction since 2026-12-29).
 printf '%s\n' '{"fish": [{"common_name": "Keep A", "scientific_name": "Keepa alpha", "similar_species": ["Keepa beta"]}, {"common_name": "Keep B", "scientific_name": "Keepa beta", "similar_species": ["Keepa gamma"]}, {"common_name": "Keep C", "scientific_name": "Keepa gamma"}]}' >"$IN/similar_keep.json"
 AFTER="fish view 5" run_case similar_keep_declared fresh -- import "$IN/similar_keep.json"
 AFTER="fish view 6" run_case similar_keep_reverse fresh -- import "$IN/similar_keep.json"
