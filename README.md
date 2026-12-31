@@ -514,6 +514,9 @@ The libraries in `vendor/` keep their own licenses. The curated LibreFish databa
 ## See Also
 
 - [LibreFish](https://librefish.org): The LibreFish website, a free resource for browsing the curated LibreFish database of fishing and angling information.
+- [librefish-webui](https://github.com/jamfoss/librefish-webui): A web interface for self-hosting a [LibreFish](https://librefish.org) database.
+
+---
 
 <p align="center">
     <img src="examples/LibreFish_title_small.png" alt="Title Logo Compact" width="150">
